@@ -9,6 +9,8 @@ export const site = {
   /** Upcoming events and tickets. This site only shows what has already been played. */
   events: 'https://oes.events/jfouiuc',
   founded: 2012,
+  /** Who made this site, for the footer. */
+  maker: { name: 'FantasticTony', href: 'https://ftan.dev' },
 }
 
 export const profiles = [
