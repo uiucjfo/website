@@ -1,0 +1,4 @@
+# vue-demi's postinstall only switches between Vue 2 and Vue 3. Its default is Vue 3, so it can stay off.
+allowBuilds:
+  sharp: true
+  vue-demi: false
