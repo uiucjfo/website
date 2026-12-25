@@ -15,18 +15,19 @@ const day = (show: { date: string, when?: Record<'en' | 'zh', string> }) => (sho
 const ratio = (id: string) => media[id]!.width / media[id]!.height
 
 const { url } = useSiteConfig()
+const picture = (id?: string) => id && `${url}/media/photos/${id}-${media[id]!.widths.at(-1)}.webp`
 useSchemaOrg(main.map(show => ({
   '@type': 'MusicEvent',
   '@id': `${url}/shows#${show.id}`,
   'name': text(show.title),
   'description': show.line && text(show.line),
   'startDate': isoDate(show),
-  'image': show.poster && `${url}/media/photos/${show.poster}-${media[show.poster]!.widths.at(-1)}.webp`,
+  'image': picture(show.poster ?? show.cover),
   'eventAttendanceMode': 'https://schema.org/OfflineEventAttendanceMode',
   'eventStatus': 'https://schema.org/EventScheduled',
   'isAccessibleForFree': show.free,
   'location': { '@type': 'Place', 'name': show.venue, 'address': { '@type': 'PostalAddress', 'addressLocality': show.city, 'addressRegion': 'IL', 'addressCountry': 'US' } },
-  'organizer': { '@id': `${url}/#identity` },
+  ...(!show.guest && { organizer: { '@id': `${url}/#identity` } }),
   'performer': { '@id': `${url}/#identity` },
 })))
 </script>
@@ -48,6 +49,7 @@ useSchemaOrg(main.map(show => ({
     <h2 class="past">{{ t('shows.past') }}</h2>
     <article v-for="(show, i) in main" :id="show.id" :key="show.id" class="show">
       <ShowPoster v-if="show.poster" :id="show.poster" :priority="!i" class="poster" :class="{ 'lights-up': i }" />
+      <SitePicture v-else-if="show.cover" :id="show.cover" class="poster cover lights-up" sizes="(min-width: 62rem) 32vw, 92vw" />
       <div class="facts">
         <p class="when"><time :datetime="isoDate(show)">{{ day(show) }}</time><span v-if="show.series"> · {{ text(show.series) }}</span></p>
         <h3>{{ text(show.title) }}</h3>
@@ -83,6 +85,8 @@ h1:lang(zh) { font-size: clamp(5rem, 13vw, 12rem); line-height: 1.1; }
 .past { padding: 0 var(--gutter) 2.5rem; }
 
 .show { display: grid; gap: 1.8rem 6vw; padding: clamp(2.5rem, 5vw, 4.5rem) var(--gutter); border-top: 1px solid var(--color-rail); }
+.cover { align-self: center; }
+.cover :deep(img) { width: 100%; height: auto; }
 .facts { display: grid; align-content: center; justify-items: start; gap: 0.9rem; }
 .when { font-weight: 500; }
 .where { color: var(--color-dim); }

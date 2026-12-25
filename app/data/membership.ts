@@ -8,7 +8,7 @@ export const steps: readonly { title: Text, text: Text }[] = [
   },
   {
     title: { en: 'Meet the division', zh: '和大家见面' },
-    text: { en: 'Some divisions hold auditions, others an interest meeting. We will let you know when.', zh: '有些团会安排试音，有些团会办见面会。时间我们会通知你。' },
+    text: { en: 'The choir and the bands hold short auditions. The orchestras only ask for a video of your playing. We will let you know when.', zh: '合唱团和乐队有简短的面试，两个乐团只需要一段你的演奏视频。时间我们会通知你。' },
   },
   {
     title: { en: 'Come to a rehearsal', zh: '来参加排练' },
@@ -32,8 +32,15 @@ export const questions: readonly { question: Text, answer: Text }[] = [
   {
     question: { en: 'Do I need experience?', zh: '需要有基础吗？' },
     answer: {
-      en: 'We welcome all students with a passion for music, regardless of experience. Some divisions hold auditions, and you can ask them what to prepare. The management team, which runs everything behind the stage, takes applications all year.',
-      zh: '我们欢迎每一位热爱音乐的同学，不论有没有经验。有些团会安排试音，需要准备什么可以直接问他们。负责幕后一切工作的管理团队全年接受申请。',
+      en: 'We welcome all students with a passion for music, regardless of experience. You can join the choir without ever having sung in one. The bands have few open places, but you can also start a band of your own. The management team, which runs everything behind the stage, takes applications all year.',
+      zh: '我们欢迎每一位热爱音乐的同学，不论有没有经验。从没参加过合唱，也可以加入合唱团。乐队的空位比较少，不过你也可以自己组一支新乐队。负责幕后一切工作的管理团队全年接受申请。',
+    },
+  },
+  {
+    question: { en: 'Do I have to speak Chinese?', zh: '需要会说中文吗？' },
+    answer: {
+      en: 'No. We mostly speak Chinese with each other, but everybody who speaks English is welcome. Just write to us in English.',
+      zh: '不需要。JFO 内部大多用中文交流，但同样欢迎说英语的同学，直接用英文写信给我们就好。',
     },
   },
   {

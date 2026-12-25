@@ -61,18 +61,22 @@ export const divisions: readonly Division[] = [
         en: 'At the Annual Concert the orchestra shares the stage with the other divisions. In 2024 it ended the evening with “Hail to the Orange”.',
         zh: '年度音乐会上，交响乐团与其他各团同台演出。2024 年，整场音乐会以《Hail to the Orange》收尾。',
       },
+      {
+        en: 'It also plays in small groups. In fall 2026 a chamber ensemble and a string quartet performed at the Courtyard Café.',
+        zh: '乐团也以小编制演出：2026 年秋天，一个室内乐小组和一支弦乐四重奏在 Courtyard Café 登台。',
+      },
     ],
     plays: [
       { en: 'Violin', zh: '小提琴' }, { en: 'Double bass', zh: '低音提琴' }, { en: 'Flute', zh: '长笛' }, { en: 'Clarinet', zh: '单簧管' },
       { en: 'Saxophone', zh: '萨克斯' }, { en: 'Trumpet', zh: '小号' }, { en: 'Piano', zh: '钢琴' }, { en: 'Percussion', zh: '打击乐' },
     ],
     pieces: [
+      { title: 'Dance of the Sugar Plum Fairy', original: '糖梅仙子之舞', year: 2026 },
+      { title: 'Por una Cabeza', original: '一步之遥', year: 2026 },
       { title: 'Zelda Theme', original: '塞尔达', year: 2025 },
       { title: 'On Spring', original: '春弦', year: 2025 },
       { title: 'The Lord of the Rings', original: '指环王', year: 2024 },
       { title: 'One Summer’s Day', original: '夏日的一天', year: 2024 },
-      { title: 'One Night in Beijing', original: '北京一夜', year: 2024 },
-      { title: 'Pirates of the Caribbean', original: '加勒比海盗', year: 2024 },
       { title: 'Pomp and Circumstance', original: '威风堂堂进行曲', year: 2024 },
       { title: 'Hail to the Orange', year: 2024 },
     ],
@@ -83,8 +87,8 @@ export const divisions: readonly Division[] = [
     gallery: ['symphonic-bows-up', 'symphonic-conductor-arms', 'symphonic-violin-warm', 'symphonic-clarinet', 'symphonic-soloist', 'symphonic-conductor-baton'],
     question: { en: 'You play an orchestral instrument?', zh: '你会管弦乐器？' },
     join: {
-      en: 'Tell us what you play and how long you have been playing. We will let you know when the next audition or interest meeting is.',
-      zh: '写信告诉我们你演奏什么、学了多久，我们会通知你下一次试音或见面会的时间。',
+      en: 'Tell us what you play and how long you have been playing. In fall 2026 nobody had to play an audition, a short video was enough. We will let you know when we take new players.',
+      zh: '写信告诉我们你演奏什么、学了多久。2026 年秋季招新不用现场面试，发一段自己的演奏视频就可以。下次招新时我们会通知你。',
     },
   },
   {
@@ -116,11 +120,12 @@ export const divisions: readonly Division[] = [
       { en: 'Cello', zh: '大提琴' }, { en: 'Clarinet', zh: '单簧管' }, { en: 'Percussion', zh: '打击乐' },
     ],
     pieces: [
+      { title: 'A Trip to Suzhou', original: '姑苏行', year: 2026 },
+      { title: 'Dance of the Yi People', original: '彝族舞曲', year: 2026 },
+      { title: 'Peach Blossoms', original: '桃夭', year: 2026 },
       { title: 'Journey to the West', original: '通天大道宽又阔', year: 2026 },
-      { title: 'Mountain Snow', original: '山雪', year: 2026 },
       { title: 'Chinese Paladin Suite', original: '仙剑奇侠传组曲', year: 2026 },
       { title: 'Jasmine', original: '茉莉花', year: 2025 },
-      { title: 'Battle of Typhoon', original: '战台风', year: 2025 },
       { title: 'The Butterfly Lovers', original: '梁祝', year: 2024 },
       { title: 'Dance of the Yao People', original: '瑶族舞曲', year: 2024 },
     ],
@@ -131,8 +136,8 @@ export const divisions: readonly Division[] = [
     gallery: ['chinese-orchestra-duo', 'chinese-orchestra-erhu', 'chinese-orchestra-flutes', 'chinese-orchestra-guzheng', 'chinese-orchestra-church', 'chinese-orchestra-conductor'],
     question: { en: 'You play a Chinese instrument, or a Western one and are curious?', zh: '会民族乐器？想试试民乐？' },
     join: {
-      en: 'Tell us what you play and how long you have been playing. We will let you know when the next audition or interest meeting is.',
-      zh: '学的是西洋乐器也没关系。写信告诉我们你演奏什么、学了多久，我们会通知你下一次试音或见面会的时间。',
+      en: 'Tell us what you play and how long you have been playing. In fall 2026 nobody had to play an audition, a short video was enough. We will let you know when we take new players.',
+      zh: '学的是西洋乐器也没关系。写信告诉我们你演奏什么、学了多久。2026 年秋季招新不用现场面试，发一段自己的演奏视频就可以。下次招新时我们会通知你。',
     },
   },
   {
@@ -152,7 +157,10 @@ export const divisions: readonly Division[] = [
         en: 'Soprano, alto, tenor and bass, with a piano or with nothing at all. The choir sings in whatever language the song was written in.',
         zh: '女高音、女中音、男高音、男低音，有时配一架钢琴，有时什么伴奏也没有。歌是用什么语言写的，我们就用什么语言唱。',
       },
-      { en: 'If you like to sing, you have a place here.', zh: '只要你喜欢唱歌，这里就有你的位置。' },
+      {
+        en: 'It started in 2021 as the first Chinese choir at UIUC. If you like to sing, you have a place here.',
+        zh: '合唱团成立于 2021 年，是 UIUC 的第一个华人合唱团。只要你喜欢唱歌，这里就有你的位置。',
+      },
     ],
     plays: [
       { en: 'Soprano', zh: '女高音' }, { en: 'Alto', zh: '女中音' }, { en: 'Tenor', zh: '男高音' }, { en: 'Bass', zh: '男低音' },
@@ -173,8 +181,8 @@ export const divisions: readonly Division[] = [
     gallery: ['choir-tenor-hand', 'choir-duo', 'choir-folder', 'spring25-choir', 'choir-silhouettes', 'choir-conductor'],
     question: { en: 'You like to sing?', zh: '你喜欢唱歌？' },
     join: {
-      en: 'Tell us your voice part if you know it. We will let you know when the next audition or interest meeting is.',
-      zh: '写信给我们吧，如果知道自己是哪个声部也请一起告诉我们。我们会通知你下一次试音或见面会的时间。',
+      en: 'Tell us your voice part if you know it. In fall 2026 the auditions were short and relaxed, in person or on Zoom, and nobody had to have sung in a choir before. We will let you know when the next one is.',
+      zh: '写信给我们吧，如果知道自己是哪个声部也请一起告诉我们。2026 年秋季的面试简短又轻松，线下或 Zoom 都可以，没有合唱经验也没关系。下次面试时我们会通知你。',
     },
   },
   {
@@ -198,18 +206,24 @@ export const divisions: readonly Division[] = [
         en: 'Once a year they put on a night of their own: Escape From Reality 逃离现实, with up to twelve bands. In spring they play for free around the Illini Union.',
         zh: '每年，乐队都有一个属于自己的夜晚：“逃离现实” Escape From Reality，最多时有十二支乐队登台。到了春天，他们在 Illini Union 一带免费演出。',
       },
+      {
+        en: 'In September 2026 they played for the whole town: “The Mosaic”, an open-air concert in downtown Champaign.',
+        zh: '2026 年 9 月，他们在香槟市中心的露天音乐会“The Mosaic”上，为全城的人演出。',
+      },
     ],
     plays: [
       { en: 'Vocals', zh: '主唱' }, { en: 'Guitar', zh: '吉他' }, { en: 'Bass', zh: '贝斯' }, { en: 'Drums', zh: '鼓' },
       { en: 'Keys', zh: '键盘' }, { en: 'Saxophone', zh: '萨克斯' }, { en: 'Violin', zh: '小提琴' },
     ],
     pieces: [
+      { title: 'Strasbourg / St. Denis', year: 2026 },
+      { title: 'Matasaburo', original: '又三郎', lang: 'ja', year: 2026 },
+      { title: 'Cliché Song', original: '滥俗的歌', year: 2026 },
+      { title: 'The Loneliest', year: 2026 },
       { title: 'Horizon Bus', original: '清晨巴士', year: 2026 },
       { title: 'Rain with Cappuccino', original: '雨とカプチーノ', lang: 'ja', year: 2026 },
       { title: 'Kuroi Namida', original: '黒い涙', lang: 'ja', year: 2026 },
       { title: 'Mad About You', year: 2026 },
-      { title: 'Gamble', original: '赌局', year: 2025 },
-      { title: 'Songbirds', year: 2025 },
     ],
     wide: 'live-bands-wide',
     close: 'live-bands-close',
@@ -218,8 +232,8 @@ export const divisions: readonly Division[] = [
     gallery: ['live-bands-lasers', 'live-bands-guitar-silhouette', 'live-bands-saxophone', 'live-bands-smoke', 'live-bands-drummer', 'live-bands-drumhead'],
     question: { en: 'You have a band, or want one?', zh: '有乐队，或者想组一支？' },
     join: {
-      en: 'Tell us what you play and what you listen to. We will let you know when the next audition or interest meeting is.',
-      zh: '写信告诉我们你演奏什么、平时听什么，我们会通知你下一次试音或见面会的时间。',
+      en: 'Tell us what you play and what you listen to. The bands choose new members at an audition, and you can also start a band of your own. We will let you know when the next audition is.',
+      zh: '写信告诉我们你演奏什么、平时听什么。各乐队会在现场面试中挑选新成员，你也可以自己组一支新乐队。下次面试时我们会通知你。',
     },
   },
 ]
@@ -227,16 +241,17 @@ export const divisions: readonly Division[] = [
 /** The bands of this season, in alphabetical order. */
 export const bands: readonly { name: string, chinese?: string }[] = [
   { name: 'AC' },
+  { name: 'Cane Candy', chinese: '拐杖糖' },
   { name: 'Cicada’s Cry' },
   { name: 'Last Word' },
+  { name: 'Midnight Rendezvous' },
   { name: 'Nuage' },
   { name: 'Platform No. 9', chinese: '九号站台' },
+  { name: 'Rainy Pebbles', chinese: '雨砾' },
   { name: 'Sadless' },
   { name: 'T-Fuse' },
-  { name: '黎明前奏' },
+  { name: 'Yoakemae', chinese: '黎明前奏' },
   { name: '六神花露水' },
-  { name: '拐杖糖' },
-  { name: '雨砾' },
 ]
 
 export const division = (slug: string) => divisions.find(one => one.slug === slug)

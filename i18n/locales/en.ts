@@ -21,6 +21,7 @@ const en = {
     close: 'Close',
     language: 'Language',
     profile: 'JFO on {name}',
+    wechat: 'WeChat: {name}',
   },
 
   pages: {

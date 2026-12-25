@@ -16,6 +16,7 @@ const { year } = useRuntimeConfig().public
         <li v-for="profile in profiles" :key="profile.name">
           <a :href="profile.href" rel="noopener"><UIcon :name="profile.icon" aria-hidden="true" />{{ profile.name }}</a>
         </li>
+        <li class="wechat"><UIcon name="i-simple-icons-wechat" aria-hidden="true" />{{ $t('site.wechat', { name: site.wechat }) }}</li>
       </ul>
     </div>
 
@@ -63,7 +64,7 @@ a:hover { text-decoration: underline; text-underline-offset: 0.25em; }
 .logo { width: auto; height: 5.2rem; margin-left: -0.2rem; }
 .mail { display: inline-block; margin-top: 1.6rem; font-family: var(--font-display); font-size: clamp(1.9rem, 4vw, 2.7rem); line-height: 1.2; }
 .profiles { display: flex; flex-wrap: wrap; gap: 0.2rem 1.6rem; margin-top: 1.1rem; }
-.profiles a { display: inline-flex; align-items: center; gap: 0.55rem; min-height: 2.75rem; }
+.profiles a, .wechat { display: inline-flex; align-items: center; gap: 0.55rem; min-height: 2.75rem; }
 .pages { display: grid; grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr)); gap: 2rem; }
 .pages h2 { margin-bottom: 0.5rem; font-size: 1.6rem; }
 .pages a { display: inline-block; padding-block: 0.35rem; color: var(--color-dim); }

@@ -58,7 +58,7 @@ describe('shows', () => {
   })
 
   it('only use pictures that exist', () => {
-    for (const show of shows) for (const id of [show.poster, ...(show.photos ?? [])]) if (id) expect(media[id], id).toBeDefined()
+    for (const show of shows) for (const id of [show.poster, show.cover, ...(show.photos ?? [])]) if (id) expect(media[id], id).toBeDefined()
   })
 
   it('say something about every main show', () => {

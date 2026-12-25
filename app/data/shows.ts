@@ -23,11 +23,15 @@ export interface Show {
   kind: 'main' | 'small'
   /** Name of the poster in scripts/media.config.mjs. */
   poster?: string
+  /** A photograph that takes its place if there was no poster. An upright one looks best. */
+  cover?: string
   /** Names of photographs in scripts/media.config.mjs. */
   photos?: string[]
   /** Recording on YouTube, the part after watch?v= */
   video?: string
   free?: boolean
+  /** We played there, but somebody else organized it. */
+  guest?: boolean
 }
 
 /**
@@ -35,6 +39,71 @@ export interface Show {
  * Upcoming ones are announced on the events page, see `events` in app/data/site.ts.
  */
 export const shows: readonly Show[] = [
+  {
+    id: 'spotlight-november-2026',
+    title: { en: 'JFO × RSO Spotlight', zh: 'JFO × RSO Spotlight' },
+    date: '2026-11-05',
+    start: '19:00',
+    venue: 'Courtyard Café, Illini Union',
+    city: 'Urbana',
+    line: {
+      en: 'Fusion jazz, chamber music and Chinese melodies, from the “Sugar Plum Fairy” to “A Trip to Suzhou”.',
+      zh: '融合爵士、室内乐和民乐：从《糖梅仙子之舞》到《姑苏行》。',
+    },
+    divisions: ['symphonic', 'modern-chinese-orchestra', 'live-bands'],
+    kind: 'main',
+    poster: 'poster-spotlight-november-2026',
+    free: true,
+  },
+  {
+    id: 'spotlight-october-2026',
+    title: { en: 'JFO Live Bands × RSO Spotlight', zh: 'JFO Live Bands × RSO Spotlight' },
+    date: '2026-10-15',
+    start: '18:30',
+    venue: 'Courtyard Café, Illini Union',
+    city: 'Urbana',
+    line: { en: 'Eight bands in one evening, from fusion jazz and J-rock to metalcore.', zh: '一个晚上，八支乐队，从融合爵士、日系摇滚一直到金属核。' },
+    divisions: ['live-bands'],
+    kind: 'main',
+    poster: 'poster-spotlight-october-2026',
+    free: true,
+  },
+  {
+    id: 'mid-autumn-2026',
+    title: { en: 'Mid-Autumn Festival', zh: '中秋节' },
+    series: { en: 'Open air', zh: '户外演出' },
+    date: '2026-09-27',
+    venue: 'Siebel Center for Design',
+    city: 'Champaign',
+    line: {
+      en: 'Some twenty musicians in the afternoon sun, with pipa, ruan and guzheng next to clarinet, trumpet and double bass.',
+      zh: '二十来位乐手坐在午后的阳光里，琵琶、阮和古筝的旁边，是单簧管、小号和低音提琴。',
+    },
+    divisions: ['modern-chinese-orchestra'],
+    kind: 'main',
+    cover: 'mid-autumn-siebel',
+    photos: ['mid-autumn-conductor', 'mid-autumn-clarinets'],
+    guest: true,
+  },
+  {
+    id: 'mosaic-2026',
+    title: { en: 'The Mosaic', zh: 'The Mosaic' },
+    series: { en: 'Welcoming Week Concert', zh: 'Welcoming Week 音乐会' },
+    date: '2026-09-18',
+    start: '18:00',
+    venue: 'Neil Street Plaza',
+    city: 'Champaign',
+    line: {
+      en: 'On a September night, our bands played the City of Champaign’s open-air concert in the middle of downtown.',
+      zh: '九月的一个夜晚，我们的乐队登上香槟市中心的露天舞台，为香槟市的 Welcoming Week 演出。',
+    },
+    divisions: ['live-bands'],
+    kind: 'main',
+    cover: 'mosaic-singer',
+    photos: ['mosaic-stage', 'mosaic-street', 'mosaic-guitars'],
+    free: true,
+    guest: true,
+  },
   {
     id: 'journey-2026',
     title: { en: 'Journey', zh: '行' },
@@ -184,8 +253,6 @@ export const shows: readonly Show[] = [
   },
 
   // Smaller appearances. One line each.
-  { id: 'spotlight-november-2026', title: { en: 'RSO Spotlight', zh: 'RSO Spotlight' }, date: '2026-11-05', venue: 'Courtyard Café, Illini Union', city: 'Urbana', divisions: [], kind: 'small' },
-  { id: 'spotlight-october-2026', title: { en: 'RSO Spotlight', zh: 'RSO Spotlight' }, date: '2026-10-15', venue: 'Courtyard Café, Illini Union', city: 'Urbana', divisions: [], kind: 'small' },
   { id: 'push4art-2026', title: { en: 'Push4Art', zh: 'Push4Art' }, date: '2026-04-15', venue: 'Krannert Center for the Performing Arts', city: 'Urbana', divisions: [], kind: 'small' },
   { id: 'musical-monday-2025', title: { en: 'Musical Monday', zh: 'Musical Monday' }, date: '2025-03-03', venue: 'Illini Union', city: 'Urbana', divisions: ['live-bands'], kind: 'small' },
   { id: 'musical-monday-2023', title: { en: 'Musical Monday', zh: 'Musical Monday' }, date: '2023-10-30', venue: 'Courtyard Café, Illini Union', city: 'Urbana', divisions: [], kind: 'small' },

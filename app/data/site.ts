@@ -8,6 +8,8 @@ export const site = {
   email: 'hello@jfouiuc.com',
   /** Upcoming events and tickets. This site only shows what has already been played. */
   events: 'https://oes.events/jfouiuc',
+  /** Name of the official account on WeChat, which has no address of its own. */
+  wechat: 'JasmineField',
   founded: 2012,
   /** Who made this site, for the footer. */
   maker: { name: 'FantasticTony', href: 'https://ftan.dev' },

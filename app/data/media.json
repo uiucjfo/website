@@ -952,6 +952,132 @@
       "zh": "一排身穿深色西装和礼服的合唱团员特写"
     }
   },
+  "mosaic-singer": {
+    "width": 4000,
+    "height": 5328,
+    "widths": [
+      480,
+      960,
+      1600
+    ],
+    "color": "#664d4e",
+    "focus": [
+      0.55,
+      0.6
+    ],
+    "alt": {
+      "en": "A singer holds the microphone with both hands, a street lamp glowing in the evening haze behind",
+      "zh": "一位歌手双手握着麦克风，身后的路灯在夜色的薄雾中发光"
+    }
+  },
+  "mosaic-stage": {
+    "width": 3795,
+    "height": 5693,
+    "widths": [
+      480,
+      960,
+      1600
+    ],
+    "color": "#453332",
+    "focus": [
+      0.45,
+      0.72
+    ],
+    "alt": {
+      "en": "Two guitarists and a singer on an open-air stage at night, under a slatted wooden roof",
+      "zh": "夜晚的露天舞台上，木格顶棚下，两位吉他手和一位歌手正在演出"
+    }
+  },
+  "mosaic-street": {
+    "width": 5602,
+    "height": 2353,
+    "widths": [
+      480,
+      960,
+      1600
+    ],
+    "color": "#5b444a",
+    "focus": [
+      0.4,
+      0.6
+    ],
+    "alt": {
+      "en": "A singer seen from behind, facing downtown Champaign at night with its street lamps and the sign of the Orpheum",
+      "zh": "歌手的背影，面对着夜晚的香槟市中心，路灯和 Orpheum 剧院的招牌亮着"
+    }
+  },
+  "mosaic-guitars": {
+    "width": 3127,
+    "height": 4691,
+    "widths": [
+      480,
+      960,
+      1600
+    ],
+    "color": "#352b28",
+    "focus": [
+      0.6,
+      0.4
+    ],
+    "alt": {
+      "en": "A guitarist with a black hat plays at night, an acoustic guitar on its stand in front",
+      "zh": "夜色中，一位戴黑帽的吉他手正在弹奏，前面立着一把木吉他"
+    }
+  },
+  "mid-autumn-siebel": {
+    "width": 2239,
+    "height": 2560,
+    "widths": [
+      480,
+      960,
+      1600
+    ],
+    "color": "#7b8a92",
+    "focus": [
+      0.5,
+      0.6
+    ],
+    "alt": {
+      "en": "Pipa, ruan, guitar, bamboo flutes, clarinets and trumpet in the sun in front of the Siebel Center for Design",
+      "zh": "阳光下，琵琶、阮、吉他、笛子、单簧管和小号在 Siebel Center for Design 门前合奏"
+    }
+  },
+  "mid-autumn-conductor": {
+    "width": 3840,
+    "height": 2560,
+    "widths": [
+      480,
+      960,
+      1600
+    ],
+    "color": "#4c5359",
+    "focus": [
+      0.5,
+      0.6
+    ],
+    "alt": {
+      "en": "A conductor leads the Chinese orchestra in the open air, two guzheng in the first row",
+      "zh": "指挥在户外带领民乐团演奏，第一排是两架古筝"
+    }
+  },
+  "mid-autumn-clarinets": {
+    "width": 3840,
+    "height": 2560,
+    "widths": [
+      480,
+      960,
+      1600
+    ],
+    "color": "#3e464a",
+    "focus": [
+      0.55,
+      0.4
+    ],
+    "alt": {
+      "en": "Keyboard, two clarinets, bass clarinet and double bass play in front of a red banner",
+      "zh": "红色横幅前，键盘、两支单簧管、低音单簧管和低音提琴正在演奏"
+    }
+  },
   "spring25-hall": {
     "width": 2048,
     "height": 1291,
@@ -1022,6 +1148,42 @@
     "alt": {
       "en": "A conductor with raised hands and baton in front of a dark hall",
       "zh": "黑暗的大厅前，指挥双手举起，手持指挥棒"
+    }
+  },
+  "poster-spotlight-november-2026": {
+    "width": 1587,
+    "height": 2245,
+    "widths": [
+      360,
+      720,
+      1080
+    ],
+    "color": "#354947",
+    "focus": [
+      0.5,
+      0.5
+    ],
+    "alt": {
+      "en": "Poster: JFO at RSO Spotlight, November 5, 2026. Brush letters over drawn music staves on dark green",
+      "zh": "海报：JFO × RSO Spotlight，2026 年 11 月 5 日。墨绿底色上，手绘五线谱衬着毛笔字体"
+    }
+  },
+  "poster-spotlight-october-2026": {
+    "width": 1587,
+    "height": 2245,
+    "widths": [
+      360,
+      720,
+      1080
+    ],
+    "color": "#3b4d4d",
+    "focus": [
+      0.5,
+      0.5
+    ],
+    "alt": {
+      "en": "Poster: JFO Live Bands at RSO Spotlight, October 15, 2026. A drawn cable winds around the letters on dark green",
+      "zh": "海报：JFO Live Bands × RSO Spotlight，2026 年 10 月 15 日。墨绿底色上，一根手绘的线缆绕过字母"
     }
   },
   "poster-journey-2026": {

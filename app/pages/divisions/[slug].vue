@@ -123,7 +123,6 @@ const pieces = computed(() => division.pieces.map(({ title, original, lang = 'zh
 
 .bands { padding-top: 0; }
 .bands ul { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.15em 0.6em; margin-top: 2.2rem; font-family: var(--font-display); font-weight: 500; font-size: clamp(2.7rem, 7.6vw, 7.4rem); line-height: 1.04; }
-.bands li { white-space: nowrap; }
 .also { margin-left: 0.15em; color: var(--color-dim); font-size: 0.46em; }
 
 .programs { display: grid; gap: 4rem 6vw; padding-top: 0; }

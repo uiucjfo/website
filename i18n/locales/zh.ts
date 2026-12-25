@@ -17,6 +17,7 @@ const zh: typeof en = {
     close: '关闭',
     language: '语言',
     profile: 'JFO 的 {name} 主页',
+    wechat: '微信公众号：{name}',
   },
 
   pages: {

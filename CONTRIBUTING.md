@@ -45,7 +45,8 @@ pnpm typecheck
 - **No names of members** in texts and picture descriptions. Exceptions: the author of the charter, the maker of the site in
   the footer, composers and journalists.
 - **No payments on this site.** The sentence is: "Once you join, watch your email for a message about membership payment."
-- **Upcoming events** are announced at `https://oes.events/jfouiuc`. `app/data/shows.ts` lists only shows that were played.
+- **Upcoming events** are announced at `https://oes.events/jfouiuc`, by people. The website only talks about what has already happened, so no plans and
+  no dates to come on it. `app/data/shows.ts` lists only shows that were played.
 - JFO is a Registered Student Organization and not part of the university: no Block I, no wording or structured data that suggests otherwise.
 - The mail address is `hello@jfouiuc.com`, intentionally `.com`.
 - The English charter counts. `charter.zh.md` is a translation and the page says so. Do not reword either without being asked.

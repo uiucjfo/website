@@ -11,12 +11,12 @@ export const story: readonly Text[] = [
   },
 ]
 
-/** Only what a program, a poster or a newspaper confirms. */
+/** Only what a program, a poster, a newspaper or an announcement of JFO confirms. */
 export const years: readonly { year: number, text: Text }[] = [
   { year: 2012, text: { en: 'A small group of international students founds JFO.', zh: '一小群国际学生创办了 JFO。' } },
   {
     year: 2021,
-    text: { en: 'The Chinese orchestra plays “Music of China” at Faith United Methodist Church in Champaign.', zh: '民乐团在香槟市的 Faith United Methodist Church 演出“Music of China”。' },
+    text: { en: 'The choir starts, the first Chinese choir at UIUC. The Chinese orchestra plays “Music of China” at Faith United Methodist Church in Champaign.', zh: '合唱团成立，这是 UIUC 的第一个华人合唱团。民乐团在香槟市的 Faith United Methodist Church 演出“Music of China”。' },
   },
   {
     year: 2022,
@@ -31,7 +31,10 @@ export const years: readonly { year: number, text: Text }[] = [
     text: { en: 'The Annual Concert “Fantasy” takes place at Lincoln Hall Theater. Twelve bands play “Lost & Found” at the Canopy Club.', zh: '年度音乐会“幻”在 Lincoln Hall Theater 上演。十二支乐队在 Canopy Club 演出“失物招领”。' },
   },
   { year: 2025, text: { en: 'All four divisions share the stage of Foellinger Auditorium.', zh: '四个团同时登上 Foellinger 礼堂的舞台。' } },
-  { year: 2026, text: { en: '“Journey” at the Illini Union, and the fifth Escape From Reality.', zh: '年度音乐会“行”在 Illini Union 上演，“逃离现实”迎来第五届。' } },
+  {
+    year: 2026,
+    text: { en: '“Journey” at the Illini Union, the fifth Escape From Reality, and an open-air concert in downtown Champaign.', zh: '年度音乐会“行”在 Illini Union 上演，“逃离现实”迎来第五届，乐队还登上了香槟市中心的露天舞台。' },
+  },
 ]
 
 export const values: readonly { title: Text, text: Text }[] = [
