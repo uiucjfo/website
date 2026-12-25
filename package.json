@@ -14,6 +14,7 @@
     "test": "vitest run",
     "test:e2e": "playwright test --trace off",
     "media": "node scripts/media.mjs",
+    "fonts": "node scripts/fonts.mjs",
     "postinstall": "nuxt prepare"
   },
   "dependencies": {

@@ -40,7 +40,7 @@ export default defineNuxtConfig({
   ui: { fonts: false, colorMode: false, experimental: { componentDetection: true } },
 
   // GitHub Pages has no server, so every icon has to be inside the bundle.
-  icon: { provider: 'none', clientBundle: { scan: true } },
+  icon: { provider: 'none', clientBundle: { scan: { globInclude: ['app/**/*.{vue,ts}'], globExclude: ['node_modules', '.nuxt', '.output'] } } },
 
   // Share pictures are made by scripts/share.mjs. Skew protection needs a server.
   ogImage: { enabled: false },
