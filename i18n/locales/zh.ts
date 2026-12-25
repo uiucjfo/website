@@ -8,7 +8,7 @@ const zh: typeof en = {
 
   site: {
     status: 'JFO 是伊利诺伊大学厄巴纳-香槟分校的注册学生组织 (Registered Student Organization)，不是学校的下属机构。',
-    made: 'FantasticTony 用 ❤️ 为 JFO 制作',
+    made: '{name} 用 ❤️ 为 JFO 制作',
     skip: '跳到正文',
     home: 'JFO 首页',
     pages: '所有页面',

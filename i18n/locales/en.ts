@@ -12,7 +12,7 @@ const en = {
 
   site: {
     status: 'JFO is a Registered Student Organization at the University of Illinois Urbana-Champaign. It is not a unit of the university.',
-    made: 'Made by FantasticTony with ❤️ for JFO',
+    made: 'Made by {name} with ❤️ for JFO',
     skip: 'Skip to content',
     home: 'Jasmine Field Orchestra, home page',
     pages: 'All pages',

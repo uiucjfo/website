@@ -40,7 +40,9 @@ const { year } = useRuntimeConfig().public
       <p>{{ $t('site.status') }}</p>
       <div class="copyright">
         <p>© {{ site.founded }}–{{ year }} {{ site.name }}</p>
-        <p>{{ $t('site.made') }}</p>
+        <i18n-t keypath="site.made" tag="p" scope="global">
+          <template #name><a :href="site.maker.href" rel="noopener">{{ site.maker.name }}</a></template>
+        </i18n-t>
       </div>
     </div>
   </footer>
@@ -68,6 +70,7 @@ a:hover { text-decoration: underline; text-underline-offset: 0.25em; }
 .pages a:hover { color: var(--color-lit); }
 .legal { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.6rem 3rem; color: var(--color-dim); font-size: 0.92rem; }
 .legal > p { max-width: 46rem; }
+.legal a { color: var(--color-lit); text-decoration: underline; text-underline-offset: 0.25em; }
 @media (min-width: 62rem) {
   .copyright { text-align: right; }
   .footer { grid-template-columns: 1.2fr 1fr; }
