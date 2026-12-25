@@ -23,7 +23,7 @@ It is also the official face of JFO for sponsors, partners and the university, s
 - The charter and the core content stay mainly the same. More may be added from research.
 - No Stripe. Members are told to watch their email about membership payment.
 - Two domains: `jfouiuc.org` and `jfouiuc.com`.
-- Two languages, English and Chinese. English is the default.
+- Two languages, English and Chinese. English is the default. JFO has no Chinese name, so Chinese texts say "JFO". The names of the divisions are the ones on their official logos.
 - Upcoming events are announced on `https://oes.events/jfouiuc`. The site sends visitors there.
 - Very good SEO.
 
@@ -150,7 +150,7 @@ GitHub Pages serves one custom domain per site. `jfouiuc.org` stays that domain 
 
 ## Privacy
 
-- No names of members in our own text or picture descriptions. Band and ensemble names are fine. Two exceptions that are public already: the author line of the charter, which stays word for word, and names of composers and journalists.
+- No names of members in our own text or picture descriptions. Band and ensemble names are fine. Exceptions: the author line of the charter, which stays word for word, the maker of the site in the footer, as the owner asked, and names of composers and journalists.
 - Posters that print names of performers are not used.
 - Performers on stage rather than close-ups of the audience.
 - No pictures with a third party's watermark. No posters with working ticket codes or with university trademarks.
@@ -165,7 +165,6 @@ Exact typefaces, spacing, camera moves, choice of photographs within the rules a
 | Question | Default |
 | --- | --- |
 | Sign-up form | "Join" writes an email |
-| Official Chinese name of JFO | "Jasmine Field Orchestra" in both languages. Division names are the ones on the official division logos |
 | Chinese texts | Translated for this site. Somebody from JFO should read them once, above all the charter |
 | Is charter 1.0.2 ratified? | Published as the current version. Where it differs from older texts (who may join, core values), the charter page shows the charter and all other pages follow it on who may join |
 | Photo credits | None shown until known |

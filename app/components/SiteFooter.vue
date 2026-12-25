@@ -37,7 +37,10 @@ const localePath = usePath()
 
     <div class="legal">
       <p>{{ $t('site.status') }}</p>
-      <p>© {{ site.founded }}–2026 Jasmine Field Orchestra</p>
+      <div class="copyright">
+        <p>© {{ site.founded }}–2026 {{ site.name }}</p>
+        <p>{{ $t('site.made') }}</p>
+      </div>
     </div>
   </footer>
 </template>
@@ -63,8 +66,9 @@ a:hover { text-decoration: underline; text-underline-offset: 0.25em; }
 .pages a { display: inline-block; padding-block: 0.35rem; color: var(--color-dim); }
 .pages a:hover { color: var(--color-lit); }
 .legal { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.6rem 3rem; color: var(--color-dim); font-size: 0.92rem; }
-.legal p:first-child { max-width: 46rem; }
+.legal > p { max-width: 46rem; }
 @media (min-width: 62rem) {
+  .copyright { text-align: right; }
   .footer { grid-template-columns: 1.2fr 1fr; }
   .legal { grid-column: 1 / -1; }
 }

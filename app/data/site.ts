@@ -1,7 +1,7 @@
 import type { Language, Text } from '~/utils/language'
 
 export const site = {
-  /** The same in both languages, until JFO decides on a Chinese name. */
+  /** The same in both languages. There is no Chinese name, Chinese texts simply say JFO. */
   name: 'Jasmine Field Orchestra',
   tagline: { en: 'Harmonizing cultures, uniting passions', zh: '文化和鸣，热爱同声' },
   /** Intentionally .com, the mail of JFO lives there. */

@@ -38,13 +38,14 @@ pnpm typecheck
 - **Works without 3D.** The photographs and texts of the page are always there. Without WebGL, with reduced motion and without JavaScript nothing may be
   missing. The e2e tests check that.
 - **One photograph per scene.** Never put people from different photographs or events together, never alter faces or bodies.
-- **No names of members** in texts and picture descriptions. Exceptions: the author of the charter, composers and journalists.
+- **No names of members** in texts and picture descriptions. Exceptions: the author of the charter, the maker of the site in
+  the footer, composers and journalists.
 - **No payments on this site.** The sentence is: "Once you join, watch your email for a message about membership payment."
 - **Upcoming events** are announced at `https://oes.events/jfouiuc`. `app/data/shows.ts` lists only shows that were played.
 - JFO is a Registered Student Organization and not part of the university: no Block I, no wording or structured data that suggests otherwise.
 - The mail address is `hello@jfouiuc.com`, intentionally `.com`.
 - The English charter counts. `charter.zh.md` is a translation and the page says so. Do not reword either without being asked.
-- JFO has no confirmed Chinese name. Both languages say "Jasmine Field Orchestra".
+- JFO has no Chinese name. Chinese texts say "JFO", with "Jasmine Field Orchestra" where it introduces itself.
 
 ## Look
 

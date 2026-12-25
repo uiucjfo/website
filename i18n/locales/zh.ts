@@ -8,8 +8,9 @@ const zh: typeof en = {
 
   site: {
     status: 'JFO 是伊利诺伊大学厄巴纳-香槟分校的注册学生组织 (Registered Student Organization)，不是学校的下属机构。',
+    made: 'FantasticTony 用 ❤️ 为 JFO 制作',
     skip: '跳到正文',
-    home: 'Jasmine Field Orchestra 首页',
+    home: 'JFO 首页',
     pages: '所有页面',
     main: '主导航',
     menu: '菜单',
@@ -82,7 +83,7 @@ const zh: typeof en = {
   },
 
   about: {
-    title: '关于 Jasmine Field Orchestra',
+    title: '关于 JFO：我们的故事和团队',
     description: '2012 年，一小群国际学生在伊利诺伊大学厄巴纳-香槟分校创办了 Jasmine Field Orchestra (JFO)。了解我们的故事、我们看重什么，以及谁在幕后运营 JFO。',
     heading: '从小小合奏团，到多元文化的交响',
     since: '2012 年至今',
@@ -107,9 +108,9 @@ const zh: typeof en = {
   },
 
   charter: {
-    title: 'Jasmine Field Orchestra 章程',
+    title: 'JFO 章程（2026 年中文译本）',
     description: '伊利诺伊大学厄巴纳-香槟分校 Jasmine Field Orchestra (JFO) 章程的中文译本：使命、成员资格、选举、财务、设备管理、行为准则，以及章程的修订程序。',
-    heading: 'Jasmine Field Orchestra 章程',
+    heading: 'JFO 章程',
     version: '{year} 年，{version} 版',
     author: '作者：{author}',
     contents: '目录',
