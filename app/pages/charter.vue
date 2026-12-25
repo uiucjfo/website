@@ -69,7 +69,7 @@ header .note { max-width: 40rem; padding: 0.9rem 1.2rem; background: var(--color
 .print:hover { text-decoration: underline; text-underline-offset: 0.3em; }
 
 a { color: inherit; text-decoration: none; }
-.short { position: sticky; top: 0; z-index: 2; margin-inline: calc(var(--gutter) * -1); padding-inline: var(--gutter); border-block: 1px solid var(--color-rail); background: var(--color-stage); }
+.short { position: sticky; top: var(--bar); z-index: 2; transition: top var(--slide); margin-inline: calc(var(--gutter) * -1); padding-inline: var(--gutter); border-block: 1px solid var(--color-rail); background: var(--color-stage); }
 .short summary { display: flex; align-items: center; justify-content: space-between; min-height: 3.4rem; font-weight: 600; cursor: pointer; list-style: none; }
 .short summary::-webkit-details-marker { display: none; }
 .short ol { max-height: 70svh; padding-bottom: 1rem; overflow-y: auto; }
@@ -91,7 +91,7 @@ article, section { scroll-margin-top: 4.6rem; }
   .charter { grid-template-columns: 4fr 8fr; }
   header { grid-column: 1 / -1; margin-bottom: 2rem; }
   .short { display: none; }
-  .contents { display: block; position: sticky; top: 3rem; align-self: start; max-height: calc(100svh - 6rem); overflow-y: auto; }
+  .contents { display: block; position: sticky; top: calc(var(--bar) + 2rem); align-self: start; max-height: calc(100svh - var(--header) - 4rem); overflow-y: auto; transition: top var(--slide); }
   .contents a { display: block; padding-block: 0.42rem; color: var(--color-dim); }
   .contents a:is(:hover, [aria-current]) { color: var(--color-lit); }
   .contents a[aria-current] { font-weight: 600; }

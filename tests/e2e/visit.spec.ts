@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test'
+import { expect, type Page, test } from '@playwright/test'
 import { watch } from './site'
 
 test.describe('languages', () => {
@@ -111,13 +111,76 @@ test('the menu works with the keyboard on a phone', async ({ page }) => {
   await expect(menu).toBeHidden()
 })
 
-test('the header steps aside on the way down and comes back on the way up', async ({ page }) => {
-  await page.goto('/about')
-  const bottom = () => page.getByRole('banner').evaluate(header => Math.round(header.getBoundingClientRect().bottom))
-  await page.mouse.wheel(0, 900)
-  await expect.poll(bottom).toBeLessThanOrEqual(0)
-  await page.mouse.wheel(0, -200)
-  await expect.poll(bottom).toBeGreaterThan(40)
+test.describe('the header', () => {
+  const bottom = (page: Page) => page.getByRole('banner').evaluate(header => Math.round(header.getBoundingClientRect().bottom))
+  /** The dark ground behind it, from 0 to 1. */
+  const ground = (page: Page) => page.getByRole('banner').evaluate(header => Number(getComputedStyle(header, '::after').opacity))
+
+  test('steps aside on the way down and comes back on the way up', async ({ page }) => {
+    await page.goto('/about')
+    await page.mouse.wheel(0, 900)
+    await expect.poll(() => bottom(page)).toBeLessThanOrEqual(0)
+    await page.mouse.wheel(0, -200)
+    await expect.poll(() => bottom(page)).toBeGreaterThan(40)
+    await expect.poll(() => ground(page)).toBe(1)
+  })
+
+  test('has no dark ground at the top, not even for a moment', async ({ page }) => {
+    await page.goto('/')
+    for (let i = 0; i < 14; i++) {
+      await page.mouse.wheel(0, 15)
+      await page.waitForTimeout(40)
+      expect(await ground(page)).toBe(0)
+    }
+  })
+
+  test('does not flicker when a hand trembles', async ({ page }) => {
+    await page.goto('/about')
+    await page.mouse.wheel(0, 900)
+    await expect.poll(() => bottom(page)).toBeLessThanOrEqual(0)
+    for (const move of [-9, 9, -12, 12, -9, 9]) {
+      await page.mouse.wheel(0, move)
+      await page.waitForTimeout(90)
+      expect(await bottom(page)).toBeLessThanOrEqual(0)
+    }
+  })
+
+  test('leads back to the beginning of the page one is on, and is not stuck after that', async ({ page }) => {
+    for (const [path, link] of [['/shows', 'Shows'], ['/', 'Jasmine Field Orchestra, home page']] as const) {
+      await page.goto(path)
+      await page.mouse.wheel(0, 2000)
+      await expect.poll(() => bottom(page)).toBeLessThanOrEqual(0)
+      await page.mouse.wheel(0, -200)
+      await expect.poll(() => bottom(page)).toBeGreaterThan(40)
+      await page.getByRole('banner').getByRole('link', { name: link }).click()
+      await expect.poll(() => page.evaluate(() => scrollY), { timeout: 8000 }).toBe(0)
+      await page.mouse.wheel(0, 900)
+      await expect.poll(() => bottom(page)).toBeLessThanOrEqual(0)
+    }
+  })
+
+  test('keeps the page still behind the open menu and is not stuck after closing it', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 })
+    await page.goto('/about')
+    await page.getByRole('button', { name: 'Menu' }).click()
+    await expect(page.getByRole('dialog', { name: 'Menu' })).toBeVisible()
+    await page.mouse.move(200, 400)
+    await page.mouse.wheel(0, 900)
+    await page.waitForTimeout(300)
+    expect(await page.evaluate(() => scrollY)).toBe(0)
+    await page.getByRole('button', { name: 'Close' }).click()
+    await page.mouse.wheel(0, 900)
+    await expect.poll(() => bottom(page)).toBeLessThanOrEqual(0)
+  })
+
+  test('is there for everybody who uses the keyboard', async ({ page }) => {
+    await page.goto('/about')
+    await page.mouse.wheel(0, 900)
+    await expect.poll(() => bottom(page)).toBeLessThanOrEqual(0)
+    await page.keyboard.press('Tab')
+    await page.keyboard.press('Tab')
+    await expect.poll(() => bottom(page)).toBeGreaterThan(40)
+  })
 })
 
 for (const [path, line] of [['/', 'Made by FantasticTony with ❤️ for JFO'], ['/zh', 'FantasticTony 用 ❤️ 为 JFO 制作']] as const) {

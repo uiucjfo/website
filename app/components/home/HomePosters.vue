@@ -159,7 +159,8 @@ h3 a:hover { text-decoration: underline; text-decoration-thickness: 2px; text-un
     display: grid;
     grid-template-rows: auto minmax(0, 1fr);
     height: 100lvh;
-    padding-block: clamp(1.4rem, 5svh, 3.5rem) calc(clamp(1.4rem, 5svh, 3.5rem) + 100lvh - 100svh);
+    /* The title stays free when the header comes back. */
+    padding-block: calc(var(--header) + 0.5rem) calc(clamp(1.2rem, 3.5svh, 2.4rem) + 100lvh - 100svh);
     overflow: clip;
   }
   /* The longest text decides for all how much room the posters have. Otherwise one would cover the text of another. */

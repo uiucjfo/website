@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { divisionLinks, mainPages } from '~/data/navigation'
 import { profiles, site } from '~/data/site'
+import { followScroll, type HeaderState } from '~/utils/header'
 
 const route = useRoute()
 const text = useText()
@@ -19,33 +20,34 @@ onMounted(() => { open.value = !!menu.value?.open })
 const hide = () => menu.value?.close()
 watch(() => route.fullPath, hide)
 
-// On the way down the header leaves the stage to the photographs. On the way up it comes back.
-const away = ref(false)
-const scrolled = ref(false)
+// Leaves on the way down and comes back on the way up, see `followScroll`.
+const state = ref<HeaderState>({ away: false, solid: false, turn: 0 })
+const follow = () => {
+  const next = followScroll(state.value, scrollY)
+  if (next.away !== state.value.away || next.solid !== state.value.solid) state.value = next
+  else state.value.turn = next.turn
+}
 onMounted(() => {
-  // Somebody who arrives in the middle of a page came from above.
-  let before = 0
-  const follow = () => {
-    const now = Math.max(0, scrollY)
-    scrolled.value = now > 40
-    if (Math.abs(now - before) < 6) return
-    away.value = now > before && now > 120
-    before = now
-  }
   follow()
   addEventListener('scroll', follow, { passive: true })
-  onBeforeUnmount(() => removeEventListener('scroll', follow))
 })
+onBeforeUnmount(() => removeEventListener('scroll', follow))
+
+/** Somebody who chooses the page they are on wants to go back to its beginning. */
+const still = useStill()
+function again(to: string) {
+  if (route.path === localePath(to)) scrollTo({ top: 0, behavior: still.value ? 'instant' : 'smooth' })
+}
 </script>
 
 <template>
-  <header class="header" :class="{ away, scrolled }">
-    <NuxtLink :to="localePath('/')" class="logo" :aria-label="$t('site.home')"><SiteLogo /></NuxtLink>
+  <header class="header" :class="{ away: state.away, solid: state.solid }">
+    <NuxtLink :to="localePath('/')" class="logo" :aria-label="$t('site.home')" @click="again('/')"><SiteLogo /></NuxtLink>
 
     <nav class="wide" :aria-label="$t('site.main')">
-      <NuxtLink v-for="page in mainPages" :key="page" :to="localePath(`/${page}`)" class="page" :aria-current="here(`/${page}`)">{{ $t(`pages.${page}`) }}</NuxtLink>
+      <NuxtLink v-for="page in mainPages" :key="page" :to="localePath(`/${page}`)" class="page" :aria-current="here(`/${page}`)" @click="again(`/${page}`)">{{ $t(`pages.${page}`) }}</NuxtLink>
       <LanguageLink class="page" />
-      <NuxtLink :to="localePath('/membership')" class="join" :aria-current="here('/membership')">{{ $t('pages.join') }}</NuxtLink>
+      <NuxtLink :to="localePath('/membership')" class="join" :aria-current="here('/membership')" @click="again('/membership')">{{ $t('pages.join') }}</NuxtLink>
     </nav>
 
     <button type="button" class="open" aria-haspopup="dialog" :aria-expanded="open" command="show-modal" commandfor="menu" @click="show">{{ $t('site.menu') }}</button>
@@ -57,11 +59,11 @@ onMounted(() => {
       </div>
       <nav :aria-label="$t('site.menu')">
         <ul class="large">
-          <li v-for="page in mainPages" :key="page"><NuxtLink :to="localePath(`/${page}`)" :aria-current="here(`/${page}`)" @click="hide">{{ $t(`pages.${page}`) }}</NuxtLink></li>
-          <li><NuxtLink :to="localePath('/membership')" class="flame" :aria-current="here('/membership')" @click="hide">{{ $t('pages.join') }}</NuxtLink></li>
+          <li v-for="page in mainPages" :key="page"><NuxtLink :to="localePath(`/${page}`)" :aria-current="here(`/${page}`)" @click="hide(), again(`/${page}`)">{{ $t(`pages.${page}`) }}</NuxtLink></li>
+          <li><NuxtLink :to="localePath('/membership')" class="flame" :aria-current="here('/membership')" @click="hide(), again('/membership')">{{ $t('pages.join') }}</NuxtLink></li>
         </ul>
         <ul class="small">
-          <li v-for="{ to, name } in divisionLinks" :key="to"><NuxtLink :to="localePath(to)" @click="hide">{{ text(name) }}</NuxtLink></li>
+          <li v-for="{ to, name } in divisionLinks" :key="to"><NuxtLink :to="localePath(to)" @click="hide(), again(to)">{{ text(name) }}</NuxtLink></li>
         </ul>
       </nav>
       <p class="reach">
@@ -85,19 +87,19 @@ onMounted(() => {
   justify-content: space-between;
   height: var(--header);
   padding-inline: var(--gutter);
-  transition: transform 0.35s cubic-bezier(0.3, 0, 0.2, 1);
+  transition: transform var(--slide) cubic-bezier(0.3, 0, 0.2, 1);
 }
-.away:not(:focus-within) { transform: translateY(-105%); }
-.scrolled { background: #070708eb; backdrop-filter: blur(12px); }
-/* The top of every page is a little darker, so that the header can be read over any photograph. */
-.header:not(.scrolled)::before {
-  content: '';
-  position: absolute;
-  inset: 0 0 -2.5rem;
-  z-index: -1;
-  background: linear-gradient(#070708d9, #07070880 45%, #07070800);
-  pointer-events: none;
-}
+/* Whoever walks through the links with the keyboard has to see them. A click with the mouse does not hold it. */
+.away:not(:has(:focus-visible)) { transform: translateY(-105%); }
+/*
+ * Its two grounds fade into each other. At the top of a page: a shade that belongs to the photograph. Everywhere else: a
+ * dark bar, through which the page can be guessed.
+ */
+.header::before, .header::after { content: ''; position: absolute; inset: 0; z-index: -1; transition: opacity 0.3s; pointer-events: none; }
+.header::before { bottom: -2.5rem; background: linear-gradient(#070708d9, #07070880 45%, #07070800); }
+.header::after { background: #070708eb; backdrop-filter: blur(12px); opacity: 0; }
+.solid::before { opacity: 0; }
+.solid::after { opacity: 1; }
 .logo img { width: auto; height: 2.9rem; }
 
 .wide { display: none; align-items: center; gap: 2.2rem; }
@@ -118,6 +120,7 @@ onMounted(() => {
   margin: 0;
   padding: 0 var(--gutter) max(1.5rem, env(safe-area-inset-bottom));
   overflow-y: auto;
+  overscroll-behavior: contain;
   background: var(--color-stage);
   color: var(--color-lit);
 }
@@ -140,7 +143,7 @@ onMounted(() => {
 @keyframes up { from { opacity: 0; } }
 @media (prefers-reduced-motion: reduce) {
   .menu[open] { animation: none; }
-  .header { transition: none; }
+  .header::before, .header::after { transition: none; }
 }
 @media (min-width: 48rem) {
   .wide { display: flex; }
