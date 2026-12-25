@@ -16,7 +16,7 @@ export const years: readonly { year: number, text: Text }[] = [
   { year: 2012, text: { en: 'A small group of international students founds JFO.', zh: '一小群国际学生创办了 JFO。' } },
   {
     year: 2021,
-    text: { en: 'The Chinese orchestra plays “Music of China” at Faith United Methodist Church in Champaign.', zh: '民乐在香槟市的 Faith United Methodist Church 演出“Music of China”。' },
+    text: { en: 'The Chinese orchestra plays “Music of China” at Faith United Methodist Church in Champaign.', zh: '民乐团在香槟市的 Faith United Methodist Church 演出“Music of China”。' },
   },
   {
     year: 2022,
@@ -59,6 +59,7 @@ export const values: readonly { title: Text, text: Text }[] = [
 
 /** The parts of the management team. */
 export const departments: readonly Text[] = [
+  { en: 'Events', zh: '活动' },
   { en: 'Public Relations', zh: '公共关系' },
   { en: 'Marketing', zh: '市场宣传' },
   { en: 'Technology', zh: '技术' },

@@ -7,7 +7,7 @@ const en = {
   // Read by the Nuxt SEO modules
   nuxtSiteConfig: {
     name: 'Jasmine Field Orchestra',
-    description: 'JFO is the student-led music community at the University of Illinois Urbana-Champaign: symphonic music, a modern Chinese orchestra, a choir and live bands.',
+    description: 'JFO is a student-led music community at the University of Illinois Urbana-Champaign, with symphonic music, a modern Chinese orchestra, a choir and live bands.',
   },
 
   site: {
@@ -42,7 +42,7 @@ const en = {
       all: 'All shows',
     },
     journey: 'From the seats to the stage',
-    lead: 'Symphony, modern Chinese orchestra, choir and live bands: the student-led music community of the University of Illinois Urbana-Champaign.',
+    lead: 'Symphony, modern Chinese orchestra, choir and live bands: a student-led music community at the University of Illinois Urbana-Champaign.',
     toShows: 'See the shows',
     pause: 'Pause film',
     play: 'Play film',
@@ -102,7 +102,7 @@ const en = {
     title: 'Join JFO: membership, auditions and dues',
     description: 'How UIUC students join the Jasmine Field Orchestra: write to us, meet a division, come to a rehearsal. What dues pay for, and answers to common questions.',
     heading: 'This seat is free.',
-    lead: 'We welcome all students with a passion for music, regardless of experience. You can apply throughout the year.',
+    lead: 'We welcome all students with a passion for music, regardless of experience. Write to us at any time.',
     write: 'Write to us',
     how: 'How to join',
     dues: 'What your dues support',

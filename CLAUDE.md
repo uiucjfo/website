@@ -30,6 +30,8 @@ pnpm typecheck
 - `app/three/` is only loaded in the browser, after the page, and only with WebGL: `relief.ts` (one photograph with depth), `stage.ts` (light, dust, grain),
   `player.ts` (scroll and pointer), `posters.ts` (posters that are torn off), `loop.ts` (draws only while visible).
 - `PhotoStage.vue` opens the inner pages with one such scene.
+- Heights: pictures use `lvh` and texts `svh`, so that nothing stays empty or hidden when the address bar of a phone moves.
+- `app/plugins/focus.client.ts` moves the keyboard focus along when a link leads somewhere.
 - Generated and committed: `app/data/media.json`, `public/media/`, `app/assets/fonts/song-*.woff2`, `app/assets/css/song.css`. Change them with the
   scripts, not by hand.
 

@@ -146,7 +146,7 @@ The 2026 text, version 1.0.2, word for word, set for reading, with a table of co
 
 ## Domains
 
-GitHub Pages serves one custom domain per site. `jfouiuc.org` stays that domain and needs no DNS change. `jfouiuc.com` gets a permanent (301) redirect at ClouDNS, which offers that with a free certificate and an option to keep the path. Mail records of `jfouiuc.com` stay as they are, because `hello@jfouiuc.com` depends on them. The exact steps go into the documentation.
+GitHub Pages serves one custom domain per site. `jfouiuc.org` is that domain. `jfouiuc.com` and both `www` addresses lead there with a permanent (301) redirect at bunny.net, where the DNS of both domains is. Mail records of `jfouiuc.com` stay as they are, because `hello@jfouiuc.com` depends on them. The details are in `docs/DOMAINS.md`.
 
 ## Privacy
 

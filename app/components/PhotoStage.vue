@@ -67,7 +67,8 @@ watch(still, value => value && end())
 
 <style scoped>
 .photo-stage { position: relative; height: 100svh; min-height: 34rem; }
-.picture { position: fixed; inset: 0 0 auto; height: 100svh; min-height: 34rem; overflow: clip; background: #000; }
+/* As high as the window without the address bar of a phone. */
+.picture { position: fixed; inset: 0 0 auto; height: 100lvh; min-height: 34rem; overflow: clip; background: #000; }
 .away .picture { visibility: hidden; }
 canvas { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity 0.9s; }
 .live canvas { opacity: 1; }

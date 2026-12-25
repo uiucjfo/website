@@ -1,41 +1,39 @@
 # The two domains
 
-GitHub Pages serves a site under one custom domain. So `jfouiuc.org` is the address of the site, and `jfouiuc.com` leads there.
-Search engines then see one site and not two copies.
+GitHub Pages serves a site under one custom domain. So `jfouiuc.org` is the address of the site, and `jfouiuc.com` leads there. Search
+engines then see one site and not two copies.
 
-| | |
-| --- | --- |
-| `jfouiuc.org` | The site. Its DNS is at **DigitalOcean** and points to GitHub Pages already. **Nothing to do.** |
-| `jfouiuc.com` | Its DNS is at **ClouDNS**. `jfouiuc.com`, `www` and `news` still point to an old server that does not answer any more. |
+The DNS of both domains is at **bunny.net** (name servers `kiki.bunny.net` and `coco.bunny.net`, since December 25, 2026). Everything the
+site needs is set up:
 
-## jfouiuc.com, in ClouDNS
+| Host | Record | Leads to |
+| --- | --- | --- |
+| `jfouiuc.org` | `A` and `AAAA` | GitHub Pages (`185.199.108.153` to `185.199.111.153`, `2606:50c0:8000::153` to `2606:50c0:8003::153`) |
+| `www.jfouiuc.org` | Redirect (`RDR`) | `https://jfouiuc.org` |
+| `jfouiuc.com` | Redirect (`RDR`) | `https://jfouiuc.org` |
+| `www.jfouiuc.com` | Redirect (`RDR`) | `https://jfouiuc.org` |
 
-1. Open the zone `jfouiuc.com`.
-2. Delete the three **A** records for `@` (jfouiuc.com itself), `www` and `news`. All three point to `74.48.108.227`.
-3. Add three **Web Redirect** records ([help page](https://www.cloudns.net/wiki/article/16/)):
+The posters print `www.jfouiuc.com`, so keep these redirects.
 
-   | Host | Type | Redirect to | Save path |
-   | --- | --- | --- | --- |
-   | *(empty)* | 301 | `https://jfouiuc.org` | on |
-   | `www` | 301 | `https://jfouiuc.org` | on |
-   | `news` | 301 | `https://jfouiuc.org` | off |
+## Leave these alone
 
-   With "save path", `jfouiuc.com/shows` leads to `jfouiuc.org/shows`. The addresses of the old news site do not exist here, so `news` always
-   leads to the first page.
-4. Activate **Free SSL** for the zone ([help page](https://www.cloudns.net/wiki/article/436/)), so that `https://jfouiuc.com` works as well. It
-   comes with most ClouDNS plans and renews itself.
+`hello@jfouiuc.com` depends on the mail records of `jfouiuc.com`: `MX`, `TXT` (SPF at the top, `_dmarc`, `x._domainkey`) and `mail`.
 
-**Leave everything else as it is**, above all the records for mail: `MX`, `TXT` (SPF, `_dmarc`, anything with `_domainkey`) and `mail`. `hello@jfouiuc.com` depends on
-them.
+## Good to know
 
-The posters print `www.jfouiuc.com`, so this redirect is worth the five minutes.
+- The redirects lead to the first page: `jfouiuc.com/shows` becomes `jfouiuc.org`. That is fine for posters and business cards. To keep the
+  path, bunny.net needs a Pull Zone with an [Edge Rule](https://bunny.net/docs/cdn/edge-rules/index.md) in place of the redirect record.
+- `news.jfouiuc.com` has no record any more. The old news site is gone, and nothing on this site links to it. The poster of October 2024 still
+  prints that address. A redirect record like the others would catch those visitors.
+- If a redirect shows a certificate warning, delete the record and create it again. bunny.net then
+  [gets a new certificate](https://bunny.net/docs/dns/troubleshooting/rdr-record-ssl.md).
 
 ## Check it
 
-Changes in DNS can take an hour. Then each of these has to end at `https://jfouiuc.org`:
+Each of these has to end at `https://jfouiuc.org` with a `200`:
 
 ```bash
-curl -sIL https://www.jfouiuc.com/shows | grep -iE '^(HTTP|location)'
+curl -sIL https://www.jfouiuc.com | grep -iE '^(HTTP|location)'
 ```
 
 ## If the site ever moves to jfouiuc.com

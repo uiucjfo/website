@@ -4,6 +4,7 @@ import { profiles, site } from '~/data/site'
 
 const text = useText()
 const localePath = usePath()
+const { year } = useRuntimeConfig().public
 </script>
 
 <template>
@@ -38,7 +39,7 @@ const localePath = usePath()
     <div class="legal">
       <p>{{ $t('site.status') }}</p>
       <div class="copyright">
-        <p>© {{ site.founded }}–2026 {{ site.name }}</p>
+        <p>© {{ site.founded }}–{{ year }} {{ site.name }}</p>
         <p>{{ $t('site.made') }}</p>
       </div>
     </div>

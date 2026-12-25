@@ -21,7 +21,7 @@ export const photos = {
   'choir-wide': { sizes: 'scene', focus: [0.6, 0.6], alt: { en: 'A choir in black stands in front of lit curtains, facing its conductor', zh: '身穿黑色礼服的合唱团站在打着灯光的幕布前，面向指挥' } },
   'choir-close': { sizes: 'scene', focus: [0.52, 0.45], alt: { en: 'Three choir singers in black sing from their folders', zh: '三位身穿黑色礼服的合唱团员捧着谱夹歌唱' } },
   'live-bands-wide': { sizes: 'scene', focus: [0.5, 0.55], alt: { en: 'White light beams fan out behind a band while the audience watches from below', zh: '白色光束在乐队身后呈扇形散开，观众在台下观看' } },
-  'live-bands-close': { sizes: 'scene', focus: [0.52, 0.5], alt: { en: 'A singer in red light at the microphone, behind him a drum kit with the letters JFO', zh: '红色灯光中，一位歌手对着麦克风演唱，身后的鼓上印着 JFO' } },
+  'live-bands-close': { sizes: 'scene', focus: [0.52, 0.5], alt: { en: 'A singer in red light at the microphone, a drum kit with the letters JFO in the background', zh: '红色灯光中，一位歌手对着麦克风演唱，身后的鼓上印着 JFO' } },
   'view-from-stage': { sizes: 'scene', focus: [0.55, 0.45], alt: { en: 'A guitarist on stage, seen from the side, faces an audience that holds up phone lights', zh: '从舞台侧面看去，一位吉他手面对着举起手机灯光的观众' } },
 
   // Openings of the other pages
@@ -44,7 +44,7 @@ export const photos = {
   'chinese-orchestra-erhu': { sizes: 'photo', focus: [0.5, 0.4], alt: { en: 'An erhu player in a dark Chinese jacket draws the bow', zh: '一位身穿深色中式上衣的二胡演奏者正在运弓' } },
   'chinese-orchestra-section': { sizes: 'scene', focus: [0.5, 0.55], alt: { en: 'Dizi, pipa and guzheng players side by side', zh: '笛子、琵琶和古筝演奏者并排而坐' } },
   'chinese-orchestra-flutes': { sizes: 'photo', focus: [0.5, 0.45], alt: { en: 'Two dizi players in front of a wall lit in blue and pink', zh: '两位笛子演奏者，身后的墙面被照成蓝色和粉色' } },
-  'chinese-orchestra-guzheng': { sizes: 'photo', focus: [0.5, 0.5], alt: { en: 'A guzheng player bends over her instrument in the middle of the orchestra', zh: '乐团中央，一位古筝演奏者俯身弹奏' } },
+  'chinese-orchestra-guzheng': { sizes: 'photo', focus: [0.5, 0.5], alt: { en: 'A guzheng player bends over the strings in the middle of the orchestra', zh: '乐团中央，一位古筝演奏者俯身弹奏' } },
   'chinese-orchestra-church': { sizes: 'photo', focus: [0.4, 0.6], alt: { en: 'The Chinese orchestra plays below the pipe organ of a brick church', zh: '民乐团在一座砖砌教堂的管风琴下演奏' } },
   'chinese-orchestra-conductor': { sizes: 'photo', focus: [0.5, 0.4], alt: { en: 'A conductor in profile lifts the baton', zh: '指挥的侧影，正举起指挥棒' } },
 
@@ -54,12 +54,12 @@ export const photos = {
   'choir-duo': { sizes: 'photo', focus: [0.55, 0.4], alt: { en: 'Two singers in black smile while they sing', zh: '两位身穿黑衣的歌者微笑着歌唱' } },
   'choir-folder': { sizes: 'photo', focus: [0.5, 0.45], alt: { en: 'A singer behind an open music folder, close up', zh: '一位歌者捧着打开的谱夹歌唱的特写' } },
   'choir-silhouettes': { sizes: 'photo', focus: [0.5, 0.6], alt: { en: 'The choir on stage, seen over the dark heads of the audience', zh: '越过观众席的剪影，看到台上的合唱团' } },
-  'choir-conductor': { sizes: 'photo', focus: [0.6, 0.45], alt: { en: 'The conductor of the choir from behind, singers in black facing him', zh: '合唱团指挥的背影，身穿黑衣的团员面向指挥' } },
+  'choir-conductor': { sizes: 'photo', focus: [0.6, 0.45], alt: { en: 'The conductor of the choir from behind, in front of singers in black', zh: '合唱团指挥的背影，身穿黑衣的团员面向指挥' } },
 
   // Live Bands
   'live-bands-lasers': { sizes: 'photo', focus: [0.55, 0.55], alt: { en: 'A singer and a guitarist in front of a fan of white light beams', zh: '白色光束呈扇形散开，前面是一位歌手和一位吉他手' } },
   'live-bands-guitar-silhouette': { sizes: 'photo', focus: [0.5, 0.4], alt: { en: 'The silhouette of a guitarist in violet haze', zh: '紫色烟雾中一位吉他手的剪影' } },
-  'live-bands-saxophone': { sizes: 'photo', focus: [0.45, 0.45], alt: { en: 'A saxophonist in a blue jacket, a bassist behind him', zh: '身穿蓝色外套的萨克斯手，身后是一位贝斯手' } },
+  'live-bands-saxophone': { sizes: 'photo', focus: [0.45, 0.45], alt: { en: 'A saxophonist in a blue jacket, a bassist in the background', zh: '身穿蓝色外套的萨克斯手，身后是一位贝斯手' } },
   'live-bands-smoke': { sizes: 'photo', focus: [0.45, 0.5], alt: { en: 'A musician plays an acoustic guitar in a cloud of smoke', zh: '一位乐手在烟雾中弹奏木吉他' } },
   'live-bands-drummer': { sizes: 'photo', focus: [0.5, 0.45], alt: { en: 'A drummer in magenta light', zh: '品红色灯光下的鼓手' } },
   'live-bands-starburst': { sizes: 'scene', focus: [0.52, 0.5], alt: { en: 'A guitarist with a white guitar in front of a screen full of blue sparks', zh: '一位吉他手抱着白色吉他，身后的屏幕上满是蓝色火花' } },
@@ -79,7 +79,6 @@ export const photos = {
   'spring25-guzheng-row': { sizes: 'photo', focus: [0.55, 0.5], alt: { en: 'Three guzheng players in a row', zh: '三位古筝演奏者坐成一排' } },
   'spring25-choir': { sizes: 'photo', focus: [0.55, 0.45], alt: { en: 'Choir singers from the side, white shirts and black dresses, folders open', zh: '从侧面看合唱团员，白衬衫、黑礼服，谱夹打开' } },
   'spring25-conductor': { sizes: 'photo', focus: [0.5, 0.45], alt: { en: 'A conductor with raised hands and baton in front of a dark hall', zh: '黑暗的大厅前，指挥双手举起，手持指挥棒' } },
-  'staircase': { sizes: 'photo', focus: [0.5, 0.5], alt: { en: 'Players of the Chinese orchestra on a staircase before a performance', zh: '民乐团的演奏者在演出前坐在楼梯上合影' } },
 
   // Posters
   'poster-journey-2026': { sizes: 'poster', alt: { en: 'Poster: Journey, JFO Annual Concert 2026, May 3. Paper piano keys wind across a green field', zh: '海报：“行”，JFO 2026 年度音乐会，5 月 3 日。纸做的钢琴键盘蜿蜒穿过绿色田野' } },

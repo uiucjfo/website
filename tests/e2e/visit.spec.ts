@@ -23,6 +23,25 @@ test.describe('languages', () => {
     await expect(page.locator('h1')).toHaveText('Shows')
   })
 
+  test('footer and header agree on the language after a switch', async ({ page }) => {
+    await page.goto('/')
+    await page.getByRole('banner').getByRole('link', { name: '中文' }).click()
+    await expect(page).toHaveURL('/zh')
+    const footer = page.getByRole('contentinfo')
+    await expect(footer.getByRole('link', { name: 'English' })).toHaveAttribute('href', '/')
+    await footer.getByRole('link', { name: '入团与会费' }).click()
+    await expect(page).toHaveURL('/zh/membership')
+    await footer.getByRole('link', { name: 'English' }).click()
+    await expect(page).toHaveURL('/membership')
+  })
+
+  test('an unknown Chinese address leads on in Chinese', async ({ page }) => {
+    await page.goto('/zh/nothing')
+    await expect(page.locator('h1')).toHaveText('台上空无一人。')
+    await expect(page.getByRole('link', { name: '回到首页' })).toHaveAttribute('href', '/zh')
+    await expect(page.getByRole('contentinfo').getByRole('link', { name: '章程' })).toHaveAttribute('href', '/zh/charter')
+  })
+
   test('every page names its counterpart for search engines', async ({ page }) => {
     await page.goto('/zh/about')
     await expect(page.locator('link[hreflang="en"]')).toHaveAttribute('href', 'https://jfouiuc.org/about')
@@ -46,6 +65,32 @@ test('the film can be paused', async ({ page }) => {
   expect(await paused()).toBe(true)
   await page.getByRole('button', { name: 'Play film' }).click()
   await expect.poll(paused).toBe(false)
+})
+
+test('the film rests while nobody can see it', async ({ page }) => {
+  await page.goto('/')
+  const paused = () => page.locator('video').evaluate((film: HTMLVideoElement) => film.paused)
+  await expect.poll(paused, { timeout: 15_000 }).toBe(false)
+  await page.evaluate(() => scrollTo(0, innerHeight * 4))
+  await expect.poll(paused).toBe(true)
+  await page.evaluate(() => scrollTo(0, 0))
+  await expect.poll(paused).toBe(false)
+})
+
+test('the keyboard goes on where a link led', async ({ page }) => {
+  await page.goto('/')
+  await page.waitForFunction(() => (window as unknown as { useNuxtApp?: unknown }).useNuxtApp || document.querySelector('.pause:not(.waiting)'))
+  await page.getByRole('link', { name: 'See the shows' }).focus()
+  await page.keyboard.press('Enter')
+  await expect(page).toHaveURL('/#shows')
+  await page.keyboard.press('Tab')
+  expect(await page.evaluate(() => !!document.activeElement?.closest('#shows'))).toBe(true)
+
+  await page.goto('/divisions')
+  await page.getByRole('main').getByRole('link', { name: /Choir/ }).focus()
+  await page.keyboard.press('Enter')
+  await expect(page).toHaveURL('/divisions/choir')
+  await expect(page.locator('#main')).toBeFocused()
 })
 
 test('the menu works with the keyboard on a phone', async ({ page }) => {
@@ -91,7 +136,7 @@ test('members learn how they pay, and pay nothing here', async ({ page }) => {
 test('somebody who walks through the shows with the keyboard sees each one', async ({ page }) => {
   const problems = watch(page)
   await page.goto('/')
-  const link = page.locator('.board').getByRole('link', { name: 'Fall Concert with VGMC' })
+  const link = page.locator('.board h3 a').nth(2)
   await link.focus()
   await expect.poll(() => link.evaluate(one => getComputedStyle(one.closest('.facts')!).opacity)).toBe('1')
   await expect(link).toBeInViewport()

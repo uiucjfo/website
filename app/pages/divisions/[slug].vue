@@ -2,7 +2,7 @@
 import { bands, division as find, divisions } from '~/data/divisions'
 import { shows } from '~/data/shows'
 import { joinLink } from '~/data/site'
-import { formatDate, latestFirst } from '~/utils/shows'
+import { formatDate, isoDate, latestFirst } from '~/utils/shows'
 
 const route = useRoute()
 const { t, locale } = useI18n()
@@ -82,7 +82,7 @@ const pieces = computed(() => division.pieces.map(({ title, original, lang = 'zh
         <ul>
           <li v-for="show in played" :key="show.id">
             <NuxtLink :to="localePath(`/shows#${show.id}`)" class="title">{{ text(show.title) }}</NuxtLink>
-            <span class="where"><time :datetime="show.date">{{ show.when ? text(show.when) : formatDate(show.date, locale) }}</time>, <span lang="en">{{ show.venue }}</span></span>
+            <span class="where"><time :datetime="isoDate(show)">{{ show.when ? text(show.when) : formatDate(show.date, locale) }}</time>, <span lang="en">{{ show.venue }}</span></span>
           </li>
         </ul>
       </section>
@@ -91,7 +91,7 @@ const pieces = computed(() => division.pieces.map(({ title, original, lang = 'zh
         <h2>{{ text(division.question) }}</h2>
         <div>
           <p class="lead">{{ text(division.join) }}</p>
-          <ActionLink main :to="joinLink(locale, division.name)">{{ t('divisions.write') }}</ActionLink>
+          <ActionLink main :to="joinLink(locale, division.called ?? division.name)">{{ t('divisions.write') }}</ActionLink>
         </div>
       </section>
 

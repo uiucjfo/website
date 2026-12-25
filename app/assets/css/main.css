@@ -116,6 +116,8 @@
   ::selection { background: var(--color-ember); color: #000; }
 
   :focus-visible { outline: 3px solid var(--color-gold); outline-offset: 4px; }
+  /* Places that only receive the focus after a jump, see app/plugins/focus.client.ts. */
+  [tabindex='-1']:focus-visible { outline: none; }
 }
 
 @layer components {

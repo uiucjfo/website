@@ -40,10 +40,12 @@ useHead(() => ({
 
 <template>
   <div>
+    <!-- Tells screen readers that a new page is there. -->
+    <NuxtRouteAnnouncer />
     <a class="skip" href="#main">{{ $t('site.skip') }}</a>
     <SiteHeader />
     <main id="main" tabindex="-1"><slot /></main>
-    <LazySiteFooter hydrate-on-visible />
+    <SiteFooter />
   </div>
 </template>
 

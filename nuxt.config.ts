@@ -1,7 +1,7 @@
 import { cp, readdir, rm } from 'node:fs/promises'
 import { join } from 'node:path'
 
-/** `/` on jfouiuc.org. The workflow sets another one only if the custom domain is ever removed. */
+/** `/` on a domain of its own. Only `NUXT_APP_BASE_URL=/website/` would be needed to serve the site from uiucjfo.github.io/website. */
 const base = process.env.NUXT_APP_BASE_URL || '/'
 
 export default defineNuxtConfig({
@@ -32,6 +32,9 @@ export default defineNuxtConfig({
     name: 'Jasmine Field Orchestra',
     trailingSlash: false,
   },
+
+  // For the copyright line: the year in which the site was published last.
+  runtimeConfig: { public: { year: new Date().getFullYear() } },
 
   // English is the default and has the short addresses, Chinese lives below /zh. Nobody is sent to another language
   // automatically, a visitor chooses it in the header and stays there.

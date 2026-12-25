@@ -10,3 +10,4 @@ playwright-report
 .env
 .env.*
 /originals
+__pycache__

@@ -13,8 +13,9 @@ const style = (id: string) => ({ minHeight: `${length(id) * 100}svh` })
 const base = useRuntimeConfig().app.baseURL
 const root = useTemplateRef('root')
 const canvas = useTemplateRef('canvas')
-const film = useTemplateRef('film')
-const filmPlays = ref(false)
+/** Whether the visitor wants the film, and whether any of it can be seen. */
+const filmWanted = ref(false)
+const filmShown = ref(true)
 const mounted = ref(false)
 
 /** Whether the camera moves at all. If not, every scene is a photograph that stays while its text passes. */
@@ -24,12 +25,15 @@ const ready = ref<boolean[]>(cues.map(() => false))
 
 let stop: (() => void) | undefined
 let calledOff = () => {}
+let opening: IntersectionObserver | undefined
 const still = useStill()
 onMounted(() => {
   mounted.value = true
+  opening = new IntersectionObserver(([entry]) => { filmShown.value = entry!.isIntersecting })
+  opening.observe(root.value!.querySelector('.cue')!)
   calledOff = whenIdle(() => { if (!still.value) start() })
 })
-onBeforeUnmount(() => { calledOff(); stop?.() })
+onBeforeUnmount(() => { calledOff(); opening?.disconnect(); stop?.() })
 watch(still, value => value && end())
 
 function end() {
@@ -92,7 +96,7 @@ const acts = divisions.map((division, i) => ({ division, wide: division.wide as 
 <template>
   <section ref="root" class="journey" :class="{ live, chinese }" :aria-label="$t('home.journey')">
     <div class="stage">
-      <HomeFilm ref="film" v-model:plays="filmPlays" class="film" />
+      <HomeFilm v-model="filmWanted" :shown="filmShown" class="film" />
       <canvas ref="canvas" aria-hidden="true" />
     </div>
 
@@ -108,8 +112,8 @@ const acts = divisions.map((division, i) => ({ division, wide: division.wide as 
             <ActionLink to="/membership" main>{{ $t('pages.join') }}</ActionLink>
             <ActionLink to="#shows">{{ $t('home.toShows') }}</ActionLink>
             <!-- Takes its place from the start, so that nothing moves when it can be used. -->
-            <button type="button" class="pause" :class="{ waiting: !mounted }" @click="film?.toggle()">
-              <UIcon :name="filmPlays ? 'i-lucide-pause' : 'i-lucide-play'" aria-hidden="true" />{{ filmPlays ? $t('home.pause') : $t('home.play') }}
+            <button type="button" class="pause" :class="{ waiting: !mounted }" @click="filmWanted = !filmWanted">
+              <UIcon :name="filmWanted ? 'i-lucide-pause' : 'i-lucide-play'" aria-hidden="true" />{{ filmWanted ? $t('home.pause') : $t('home.play') }}
             </button>
           </div>
         </div>
@@ -142,7 +146,7 @@ const acts = divisions.map((division, i) => ({ division, wide: division.wide as 
             <p class="plays">
               <template v-for="(name, i) in namesOf(division)" :key="name"><span class="whole" :lang="isChinese(name) === chinese ? undefined : chinese ? 'en' : 'zh-Hans'">{{ name }}{{ i === namesOf(division).length - 1 ? '' : chinese ? '、' : ',' }}</span>{{ chinese ? '' : ' ' }}<wbr></template>
             </p>
-            <ActionLink :to="`/divisions/${division.slug}`">{{ division.slug === 'live-bands' ? $t('home.meetBands') : $t('home.meet', { division: text(division.name) }) }}</ActionLink>
+            <ActionLink :to="`/divisions/${division.slug}`">{{ division.slug === 'live-bands' ? $t('home.meetBands') : $t('home.meet', { division: text(division.called ?? division.name) }) }}</ActionLink>
           </div>
         </div>
       </article>
@@ -164,16 +168,22 @@ const acts = divisions.map((division, i) => ({ division, wide: division.wide as 
 <style scoped>
 .journey { position: relative; overflow: clip; background: #000; }
 
-/* Without the camera, the film simply opens the page and scrolls away. */
-.stage { position: absolute; inset: 0 0 auto; z-index: 1; height: 100svh; overflow: clip; pointer-events: none; }
+/*
+ * Without the camera, the film simply opens the page and scrolls away. Pictures are as high as the window without the
+ * address bar of a phone (lvh), so that nothing stays empty when it slides away. Texts fit into the window with it (svh).
+ */
+.stage { position: absolute; inset: 0 0 auto; z-index: 1; height: 100lvh; overflow: clip; pointer-events: none; }
 .stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
-.live .stage { position: sticky; top: 0; margin-bottom: -100svh; }
+.live .stage { position: sticky; top: 0; margin-bottom: -100lvh; }
 .film { opacity: var(--film, 1); }
 
 .cue { position: relative; }
 /* Without motion the film scrolls away at once, so its scene is as high as the film. */
-@media (prefers-reduced-motion: reduce), (scripting: none) { .cue:first-of-type { min-height: 100svh !important; } }
-.scene { position: sticky; top: 0; display: block; height: 100svh; margin-bottom: -100svh; overflow: clip; }
+@media (prefers-reduced-motion: reduce), (scripting: none) {
+  .cue:first-of-type { min-height: 100svh !important; }
+  .stage { height: 100svh; }
+}
+.scene { position: sticky; top: 0; display: block; height: 100lvh; margin-bottom: -100lvh; overflow: clip; }
 .live .ready .scene { visibility: hidden; }
 
 /* The text stands still while the scene plays, and goes dark with it. */
@@ -182,10 +192,12 @@ const acts = divisions.map((division, i) => ({ division, wide: division.wide as 
   top: 0;
   z-index: 2;
   display: grid;
-  height: 100svh;
+  min-height: 100svh;
   padding: calc(var(--header) + 1.5svh) var(--gutter) max(2.25rem, 4.5svh);
   opacity: var(--light, 1);
 }
+/* Somebody who reaches a link with the keyboard has to see it, whatever the light does. */
+.frame:focus-within { opacity: 1; }
 /*
  * The shade behind the text. It goes on above and below the window, so that no edge shows when the text comes or goes.
  * Without the camera it must not reach the photographs before and after, so each scene cuts it off. It always has the
@@ -195,7 +207,7 @@ const acts = divisions.map((division, i) => ({ division, wide: division.wide as 
 .journey:not(.live) .cue { overflow: clip; }
 .frame::before { content: ''; position: absolute; inset: calc(var(--more) * -1) 0; z-index: -1; pointer-events: none; }
 
-.opening { align-content: space-between; }
+.opening { row-gap: 1.4rem; align-content: space-between; }
 .opening::before { background: linear-gradient(to top, #000000b8 var(--more), #00000000 calc(var(--more) + 46svh)); }
 h1 { max-width: 6em; font-size: min(22.8vw, 14svh); line-height: 0.96; }
 .tagline { margin-top: 0.9rem; font-size: clamp(1.1rem, 1.6vw, 1.45rem); font-weight: 500; }
@@ -208,7 +220,7 @@ h1 { max-width: 6em; font-size: min(22.8vw, 14svh); line-height: 0.96; }
 
 .low { align-content: end; }
 .low::before { background: linear-gradient(to top, #000000eb var(--more), #000000b3 calc(var(--more) + 30svh), #00000000 calc(var(--more) + 66svh)); }
-.high::before { background: linear-gradient(#000000d9 var(--more), #000000a6 calc(var(--more) + 42svh), #00000000 calc(var(--more) + 72svh)); }
+.high::before { background: linear-gradient(#000000e0 var(--more), #000000d1 calc(var(--more) + 64svh), #00000000 calc(var(--more) + 100svh)); }
 .whole { white-space: nowrap; }
 .words { max-width: 39rem; }
 .words h2 { font-size: clamp(3.4rem, 8vw, 7rem); line-height: 0.94; }
@@ -216,7 +228,7 @@ h1 { max-width: 6em; font-size: min(22.8vw, 14svh); line-height: 0.96; }
 .words .action { margin-top: 1.7rem; }
 .plays { font-family: var(--font-display); font-weight: 500; font-size: clamp(2.1rem, 4.1vw, 3.7rem); line-height: 1.06; text-wrap: balance; }
 
-.name { align-content: space-between; }
+.name { row-gap: 1.2rem; align-content: space-between; }
 .name::before { background: linear-gradient(#000000bf var(--more), #00000000 calc(var(--more) + 52svh)), linear-gradient(to top, #000000d9 var(--more), #00000000 calc(var(--more) + 40svh)); }
 .summary { max-width: 31rem; font-size: clamp(1.06rem, 1.3vw, 1.25rem); line-height: 1.45; text-wrap: balance; }
 
@@ -238,4 +250,6 @@ h1 { max-width: 6em; font-size: min(22.8vw, 14svh); line-height: 0.96; }
   .right.low::before { background: radial-gradient(115% 125svh at 100% calc(var(--more) + 100svh), #000000e6, #000000bd 34%, #00000000 68%); }
   .high::before { background: radial-gradient(112% 134svh at 0% calc(var(--more) + 14svh), #000000e6, #000000c9 38%, #00000000 68%); }
 }
+/* In a low window, such as a phone on its side, the text covers most of the bright picture. */
+@media (max-height: 34rem) { .high::before { background: #000000bd; } }
 </style>

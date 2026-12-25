@@ -8,7 +8,7 @@ export const steps: readonly { title: Text, text: Text }[] = [
   },
   {
     title: { en: 'Meet the division', zh: '和大家见面' },
-    text: { en: 'Some divisions hold auditions, others an interest meeting. We tell you when.', zh: '有些团会安排试音，有些团会办见面会。时间我们会通知你。' },
+    text: { en: 'Some divisions hold auditions, others an interest meeting. We will let you know when.', zh: '有些团会安排试音，有些团会办见面会。时间我们会通知你。' },
   },
   {
     title: { en: 'Come to a rehearsal', zh: '来参加排练' },

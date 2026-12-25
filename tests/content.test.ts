@@ -7,7 +7,7 @@ import { media } from '~/data/media'
 import { dues, questions, steps } from '~/data/membership'
 import { press } from '~/data/press'
 import { shows } from '~/data/shows'
-import { joinLink, profiles, site } from '~/data/site'
+import { joinLink, profiles, signUpForm, site } from '~/data/site'
 import { departments, story, values, years } from '~/data/about'
 import en from '../i18n/locales/en'
 import zh from '../i18n/locales/zh'
@@ -107,11 +107,30 @@ describe('the way to the stage', () => {
   })
 })
 
+describe('pictures', () => {
+  it('are only published if a page shows them', () => {
+    for (const id of Object.keys(media)) expect(new RegExp(`['"]${id}['"]`).test(everything), `${id} is not used. Remove it from scripts/media.config.mjs and public/media.`).toBe(true)
+  })
+
+  it('are described without guessing who somebody is', () => {
+    for (const [id, { alt }] of Object.entries(media)) {
+      expect(alt.en, id).not.toMatch(/\b(he|she|him|his|hers?|man|men|wom[ae]n|boys?|girls?)\b/i)
+      expect(alt.zh, id).not.toMatch(/(?<!其|吉)他|她|男生|女生|男子|女子/)
+    }
+  })
+})
+
 describe('the rules of JFO', () => {
   it('has the right mail address and tells members how they pay', () => {
     expect(site.email).toBe('hello@jfouiuc.com')
-    expect(joinLink('en')).toMatch(/^(mailto:hello@jfouiuc\.com\?subject=|https:\/\/)/)
-    expect(decodeURIComponent(joinLink('zh', divisions[0]!.name))).toContain('加入 JFO 交响乐团')
+    if (signUpForm) {
+      expect(signUpForm).toMatch(/^https:\/\//)
+      expect(joinLink('en')).toBe(signUpForm)
+    }
+    else {
+      expect(joinLink('en')).toMatch(/^mailto:hello@jfouiuc\.com\?subject=/)
+      expect(decodeURIComponent(joinLink('zh', divisions[0]!.name))).toContain('加入 JFO 交响乐团')
+    }
     for (const list of [questions.map(question => question.answer), steps.map(step => step.text)]) {
       expect(list.map(text => text.en).join(' ')).toContain('Once you join, watch your email for a message about membership payment.')
       expect(list.map(text => text.zh).join(' ')).toContain('请留意你的邮箱，我们会发邮件通知会费缴纳事宜')

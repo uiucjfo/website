@@ -192,7 +192,7 @@
       0.5
     ],
     "alt": {
-      "en": "A singer in red light at the microphone, behind him a drum kit with the letters JFO",
+      "en": "A singer in red light at the microphone, a drum kit with the letters JFO in the background",
       "zh": "红色灯光中，一位歌手对着麦克风演唱，身后的鼓上印着 JFO"
     },
     "depth": true
@@ -512,7 +512,7 @@
       0.5
     ],
     "alt": {
-      "en": "A guzheng player bends over her instrument in the middle of the orchestra",
+      "en": "A guzheng player bends over the strings in the middle of the orchestra",
       "zh": "乐团中央，一位古筝演奏者俯身弹奏"
     }
   },
@@ -658,7 +658,7 @@
       0.45
     ],
     "alt": {
-      "en": "The conductor of the choir from behind, singers in black facing him",
+      "en": "The conductor of the choir from behind, in front of singers in black",
       "zh": "合唱团指挥的背影，身穿黑衣的团员面向指挥"
     }
   },
@@ -712,7 +712,7 @@
       0.45
     ],
     "alt": {
-      "en": "A saxophonist in a blue jacket, a bassist behind him",
+      "en": "A saxophonist in a blue jacket, a bassist in the background",
       "zh": "身穿蓝色外套的萨克斯手，身后是一位贝斯手"
     }
   },
@@ -1022,24 +1022,6 @@
     "alt": {
       "en": "A conductor with raised hands and baton in front of a dark hall",
       "zh": "黑暗的大厅前，指挥双手举起，手持指挥棒"
-    }
-  },
-  "staircase": {
-    "width": 3200,
-    "height": 2133,
-    "widths": [
-      480,
-      960,
-      1600
-    ],
-    "color": "#72716f",
-    "focus": [
-      0.5,
-      0.5
-    ],
-    "alt": {
-      "en": "Players of the Chinese orchestra on a staircase before a performance",
-      "zh": "民乐团的演奏者在演出前坐在楼梯上合影"
     }
   },
   "poster-journey-2026": {

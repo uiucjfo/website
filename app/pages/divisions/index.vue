@@ -51,6 +51,7 @@ p:not(.lead) { max-width: 27rem; margin-top: 0.7rem; }
   li:is(:hover, :focus-within) p { opacity: 1; transform: none; transition-delay: 0.18s; }
   .en h2 { max-width: 5.6em; }
 }
-@media (hover: none) { p:not(.lead) { opacity: 1; transform: none; } }
+/* Without a pointer all summaries are there, in the width of their panel. */
+@media (hover: none) { p:not(.lead) { width: auto; max-width: 27rem; opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) { li, a :deep(img), p:not(.lead) { transition: none; } }
 </style>

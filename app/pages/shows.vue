@@ -49,7 +49,7 @@ useSchemaOrg(main.map(show => ({
     <article v-for="(show, i) in main" :id="show.id" :key="show.id" class="show">
       <ShowPoster v-if="show.poster" :id="show.poster" :priority="!i" class="poster" :class="{ 'lights-up': i }" />
       <div class="facts">
-        <p class="when"><time :datetime="show.date">{{ day(show) }}</time><span v-if="show.series"> · {{ text(show.series) }}</span></p>
+        <p class="when"><time :datetime="isoDate(show)">{{ day(show) }}</time><span v-if="show.series"> · {{ text(show.series) }}</span></p>
         <h3>{{ text(show.title) }}</h3>
         <p class="where"><span lang="en">{{ show.venue }}, {{ show.city }}</span><span v-if="show.free"> · {{ t('shows.free') }}</span></p>
         <p v-if="show.line" class="lead">{{ text(show.line) }}</p>
@@ -87,6 +87,7 @@ h1:lang(zh) { font-size: clamp(5rem, 13vw, 12rem); line-height: 1.1; }
 .when { font-weight: 500; }
 .where { color: var(--color-dim); }
 h3 { font-size: clamp(3rem, 7vw, 6.6rem); line-height: var(--tight); }
+h3:lang(zh) { word-break: keep-all; overflow-wrap: anywhere; }
 .facts .lead { max-width: 36rem; }
 .play { margin-right: 0.55rem; }
 .photos { display: flex; gap: clamp(0.5rem, 1vw, 0.9rem); overflow-x: auto; scroll-snap-type: x proximity; }

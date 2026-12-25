@@ -214,5 +214,7 @@ export class Stage {
       object.material.dispose()
     }
     this.renderer.dispose()
+    // Browsers allow only a few of these at the same time, so it is given back at once.
+    this.renderer.forceContextLoss()
   }
 }

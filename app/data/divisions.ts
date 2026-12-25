@@ -15,6 +15,8 @@ export interface Piece {
 export interface Division {
   slug: DivisionSlug
   name: Text
+  /** What it is called inside of a sentence, if that is not its name. */
+  called?: Text
   /** One sentence, on the home page. */
   summary: Text
   /** Title of its page in search results, and the text below it. */
@@ -53,7 +55,7 @@ export const divisions: readonly Division[] = [
     about: [
       {
         en: 'Strings, winds and brass, with piano and percussion. The programs put Edward Elgar next to Howard Shore, Joe Hisaishi and the music of The Legend of Zelda.',
-        zh: '弦乐、木管、铜管，加上钢琴和打击乐。同一张节目单上，埃尔加的旁边是霍华德·肖、久石让，还有《塞尔达传说》的音乐。',
+        zh: '弦乐、木管、铜管，加上钢琴和打击乐。在我们的节目单上，埃尔加的旁边是霍华德·肖、久石让，还有《塞尔达传说》的音乐。',
       },
       {
         en: 'At the Annual Concert the orchestra shares the stage with the other divisions. In 2024 it ended the evening with “Hail to the Orange”.',
@@ -81,13 +83,14 @@ export const divisions: readonly Division[] = [
     gallery: ['symphonic-bows-up', 'symphonic-conductor-arms', 'symphonic-violin-warm', 'symphonic-clarinet', 'symphonic-soloist', 'symphonic-conductor-baton'],
     question: { en: 'You play an orchestral instrument?', zh: '你会管弦乐器？' },
     join: {
-      en: 'Write to us with your instrument and how long you have played. We tell you when the next audition or interest meeting is.',
+      en: 'Tell us what you play and how long you have been playing. We will let you know when the next audition or interest meeting is.',
       zh: '写信告诉我们你演奏什么、学了多久，我们会通知你下一次试音或见面会的时间。',
     },
   },
   {
     slug: 'modern-chinese-orchestra',
     name: { en: 'Modern Chinese Orchestra', zh: '民乐' },
+    called: { en: 'Modern Chinese Orchestra', zh: '民乐团' },
     summary: {
       en: 'Bringing Chinese musical heritage to the modern stage through a full orchestral ensemble of traditional instruments and contemporary arrangements.',
       zh: '以编制完整的民族乐器和当代编曲，把中国音乐传统带上现代舞台。',
@@ -95,12 +98,12 @@ export const divisions: readonly Division[] = [
     title: { en: 'Chinese orchestra at UIUC: guzheng, erhu, pipa, dizi', zh: '民乐：UIUC 的古筝、二胡、琵琶与笛子' },
     description: {
       en: 'A full Chinese orchestra at UIUC. The Modern Chinese Orchestra of JFO plays guzheng, erhu, pipa, ruan, yangqin, dizi and suona next to cello and trumpet.',
-      zh: 'UIUC 的一支完整民乐团。JFO 民乐汇集古筝、二胡、琵琶、阮、扬琴、笛子和唢呐，与大提琴、单簧管、小号同台演奏。来看看曲目、照片和加入方式。',
+      zh: 'UIUC 的一支完整民乐团。JFO 民乐团汇集古筝、二胡、琵琶、阮、扬琴、笛子和唢呐，与大提琴、单簧管、小号同台演奏。来看看曲目、照片和加入方式。',
     },
     about: [
       {
-        en: 'Guzheng, erhu, pipa, ruan, yangqin, dizi, sheng and suona, and right beside them cello, clarinet, saxophone and trumpet. That mix is why the orchestra calls itself modern.',
-        zh: '古筝、二胡、琵琶、阮、扬琴、笛子、笙、唢呐，旁边就坐着大提琴、单簧管、萨克斯和小号。正因为这样的编制，我们的英文名里才有“Modern”（现代）这个词。',
+        en: 'Guzheng, erhu, pipa, ruan, yangqin, dizi, sheng and suona, and right beside them cello, clarinet, saxophone and trumpet.',
+        zh: '古筝、二胡、琵琶、阮、扬琴、笛子、笙、唢呐，旁边就坐着大提琴、单簧管、萨克斯和小号。',
       },
       {
         en: 'The programs run from “The Butterfly Lovers” and “Dance of the Yao People” to “Journey to the West” and the music of Chinese video games.',
@@ -128,7 +131,7 @@ export const divisions: readonly Division[] = [
     gallery: ['chinese-orchestra-duo', 'chinese-orchestra-erhu', 'chinese-orchestra-flutes', 'chinese-orchestra-guzheng', 'chinese-orchestra-church', 'chinese-orchestra-conductor'],
     question: { en: 'You play a Chinese instrument, or a Western one and are curious?', zh: '会民族乐器？想试试民乐？' },
     join: {
-      en: 'Write to us with your instrument and how long you have played. We tell you when the next audition or interest meeting is.',
+      en: 'Tell us what you play and how long you have been playing. We will let you know when the next audition or interest meeting is.',
       zh: '学的是西洋乐器也没关系。写信告诉我们你演奏什么、学了多久，我们会通知你下一次试音或见面会的时间。',
     },
   },
@@ -170,7 +173,7 @@ export const divisions: readonly Division[] = [
     gallery: ['choir-tenor-hand', 'choir-duo', 'choir-folder', 'spring25-choir', 'choir-silhouettes', 'choir-conductor'],
     question: { en: 'You like to sing?', zh: '你喜欢唱歌？' },
     join: {
-      en: 'Write to us, with your voice if you know it. We tell you when the next audition or interest meeting is.',
+      en: 'Tell us your voice part if you know it. We will let you know when the next audition or interest meeting is.',
       zh: '写信给我们吧，如果知道自己是哪个声部也请一起告诉我们。我们会通知你下一次试音或见面会的时间。',
     },
   },
@@ -215,7 +218,7 @@ export const divisions: readonly Division[] = [
     gallery: ['live-bands-lasers', 'live-bands-guitar-silhouette', 'live-bands-saxophone', 'live-bands-smoke', 'live-bands-drummer', 'live-bands-drumhead'],
     question: { en: 'You have a band, or want one?', zh: '有乐队，或者想组一支？' },
     join: {
-      en: 'Write to us with what you play and what you listen to. We tell you when the next audition or interest meeting is.',
+      en: 'Tell us what you play and what you listen to. We will let you know when the next audition or interest meeting is.',
       zh: '写信告诉我们你演奏什么、平时听什么，我们会通知你下一次试音或见面会的时间。',
     },
   },

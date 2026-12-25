@@ -180,6 +180,7 @@ export async function hangPosters({ element, canvas, images, steps, onReady, onL
     for (const { mesh, texture } of posters) { mesh.material.dispose(); texture?.dispose() }
     geometry.dispose()
     renderer.dispose()
+    renderer.forceContextLoss()
   }
   function lost(event: Event) {
     event.preventDefault()

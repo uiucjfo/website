@@ -2,13 +2,17 @@
 import type { NuxtError } from '#app'
 
 defineProps<{ error: NuxtError }>()
-const { t } = useI18n()
+const { t, locale } = useI18n()
 const base = useRuntimeConfig().app.baseURL
 useHead({ title: () => t('missing.title'), titleTemplate: '%s | JFO', meta: [{ name: 'robots', content: 'noindex' }] })
+
+// GitHub Pages answers every unknown address with the same page, written in English. Below /zh it is drawn once more.
+const drawn = ref(0)
+onMounted(() => { if (locale.value !== 'en') drawn.value++ })
 </script>
 
 <template>
-  <SiteFrame>
+  <SiteFrame :key="drawn">
     <PhotoStage id="empty-stage" :haze="0.3">
       <div class="missing">
         <h1>{{ t('missing.heading') }}</h1>

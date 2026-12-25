@@ -3,7 +3,7 @@ import type en from './en'
 const zh: typeof en = {
   nuxtSiteConfig: {
     name: 'Jasmine Field Orchestra',
-    description: 'Jasmine Field Orchestra (JFO) 是伊利诺伊大学厄巴纳-香槟分校 (UIUC) 的学生音乐社群，有交响乐团、民乐、合唱团和流行乐团，每年举办音乐会和乐队之夜。',
+    description: 'Jasmine Field Orchestra (JFO) 是伊利诺伊大学厄巴纳-香槟分校 (UIUC) 的一个学生音乐社群，有交响乐团、民乐团、合唱团和流行乐团，每年举办音乐会和乐队之夜。',
   },
 
   site: {
@@ -38,7 +38,7 @@ const zh: typeof en = {
       all: '全部演出',
     },
     journey: '从观众席到舞台',
-    lead: '交响乐、民乐、合唱和流行乐队。我们是伊利诺伊大学厄巴纳-香槟分校由学生运营的音乐社群。',
+    lead: '交响乐、民乐、合唱和流行乐队。我们是一个由学生运营的音乐社群，在伊利诺伊大学厄巴纳-香槟分校。',
     toShows: '看看演出',
     pause: '暂停影片',
     play: '播放影片',
@@ -56,7 +56,7 @@ const zh: typeof en = {
 
   divisions: {
     title: 'UIUC 的四个音乐团体',
-    description: 'JFO 在伊利诺伊大学厄巴纳-香槟分校 (UIUC) 有四个团：交响乐团、民乐、合唱团和流行乐团。看看每个团演奏什么、演过哪些作品，以及怎样加入我们。',
+    description: 'JFO 在伊利诺伊大学厄巴纳-香槟分校 (UIUC) 有四个团：交响乐团、民乐团、合唱团和流行乐团。看看每个团演奏什么、演过哪些作品，以及怎样加入我们。',
     heading: '四个团',
     lead: '平时各自排练，年度音乐会上同台。',
     plays: '我们演奏',
@@ -98,7 +98,7 @@ const zh: typeof en = {
     title: '加入 JFO：入团、试音与会费',
     description: 'UIUC 的同学如何加入 Jasmine Field Orchestra：写信给我们，和团里的同学见面，来参加排练。这里还有会费的用途，以及常见问题的解答。',
     heading: '这个位置，留给你。',
-    lead: '我们欢迎每一位热爱音乐的同学，不论有没有经验。全年都可以申请加入。',
+    lead: '我们欢迎每一位热爱音乐的同学，不论有没有经验。随时都可以写信给我们。',
     write: '写信给我们',
     how: '如何加入',
     dues: '会费用在哪里',

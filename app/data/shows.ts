@@ -10,7 +10,7 @@ export interface Show {
   series?: Text
   /** 2026-05-03, or 2024-05 if the day is not known. The shows sort themselves. */
   date: string
-  /** Shown instead of the date when only this much is certain. */
+  /** Shown instead of the date when only this much is certain, because sources disagree. */
   when?: Text
   /** Start in Illinois time, 19:00. */
   start?: string
@@ -80,8 +80,8 @@ export const shows: readonly Show[] = [
     venue: 'Harding Band Building, Room 141',
     city: 'Champaign',
     line: {
-      en: 'Ten pieces from games and anime, from Persona 5 to Genshin Impact.',
-      zh: '十首来自游戏和动画的作品，从《女神异闻录 5》到《原神》。',
+      en: 'Ten pieces, among them music from Persona 5 and Genshin Impact.',
+      zh: '十首作品，其中有《女神异闻录 5》和《原神》的音乐。',
     },
     divisions: ['symphonic', 'modern-chinese-orchestra', 'choir'],
     kind: 'main',
@@ -142,8 +142,8 @@ export const shows: readonly Show[] = [
     venue: 'Canopy Club',
     city: 'Urbana',
     line: {
-      en: 'Twelve bands and special guests. The poster asked: are your ideals still alive?',
-      zh: '十二支乐队，还有特邀嘉宾。海报上问：你的理想还活着吗？',
+      en: 'Twelve bands and special guests, with pop, rock, metal, R&B, J-pop and country.',
+      zh: '十二支乐队，还有特邀嘉宾：流行、摇滚、金属、R&B、日本流行和乡村音乐。',
     },
     divisions: ['live-bands'],
     kind: 'main',

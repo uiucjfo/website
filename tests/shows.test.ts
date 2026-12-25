@@ -32,5 +32,6 @@ describe('isoDate', () => {
   it('is only as exact as the show', () => {
     expect(isoDate({ date: '2023-03-04' })).toBe('2023-03-04')
     expect(isoDate({ date: '2024-05', start: '19:00' })).toBe('2024-05')
+    expect(isoDate({ date: '2024-05', when: { en: 'Spring 2024', zh: '2024 年春' } })).toBe('2024')
   })
 })

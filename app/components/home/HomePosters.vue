@@ -2,7 +2,7 @@
 import { site } from '~/data/site'
 import { shows } from '~/data/shows'
 import { textAt } from '~/utils/peel'
-import { formatDate, latestFirst } from '~/utils/shows'
+import { formatDate, isoDate, latestFirst } from '~/utils/shows'
 
 /** Height of one step, in heights of the window. */
 const STEP = 0.8
@@ -13,13 +13,16 @@ const text = useText()
 const localePath = usePath()
 
 const root = useTemplateRef('root')
+const wall = useTemplateRef('wall')
 const canvas = useTemplateRef('canvas')
 const live = ref(false)
 /** Which text can be seen, for the links in it. */
 const current = ref(0)
 
+/** How far the wall stands still while the page moves on, in pixels. Nothing if all shows hang below each other. */
+const way = () => (root.value && wall.value ? root.value.offsetHeight - wall.value.offsetHeight : 0)
 /** How many posters are behind us. */
-const steps = () => (root.value ? Math.min(latest.length, Math.max(0, -root.value.getBoundingClientRect().top / (innerHeight * STEP))) : 0)
+const steps = () => (way() > 0 ? Math.min(1, Math.max(0, -root.value!.getBoundingClientRect().top / way())) * latest.length : 0)
 
 function follow() {
   const items = root.value?.querySelectorAll<HTMLElement>('.show')
@@ -31,8 +34,8 @@ function follow() {
 
 /** Somebody who walks through the links with the keyboard gets to see where they are. */
 function show(index: number) {
-  if (!root.value || getComputedStyle(root.value.firstElementChild!).position !== 'sticky' || index === current.value) return
-  scrollTo({ top: root.value.getBoundingClientRect().top + scrollY + innerHeight * STEP * (index + 0.1), behavior: 'instant' })
+  if (way() <= 0 || index === current.value) return
+  scrollTo({ top: root.value!.getBoundingClientRect().top + scrollY + way() * Math.min(1, (index + 0.1) / latest.length), behavior: 'instant' })
 }
 
 let stop: (() => void) | undefined
@@ -54,7 +57,7 @@ onMounted(() => {
   addEventListener('resize', follow)
   // The posters are only prepared when the visitor comes close.
   near = new IntersectionObserver(async ([entry]) => {
-    if (!entry!.isIntersecting || still.value) return
+    if (!entry!.isIntersecting || still.value || way() <= 0) return
     near!.disconnect()
     if (!hasWebGL()) return
     const { hangPosters } = await import('~/three/posters')
@@ -85,12 +88,12 @@ watch(still, value => value && end())
 
 <template>
   <section id="shows" ref="root" class="board" :class="{ live }" :style="{ '--steps': latest.length * STEP }" aria-labelledby="missed">
-    <div class="wall">
+    <div ref="wall" class="wall">
       <h2 id="missed">{{ t('home.missed.title') }}</h2>
       <ol>
         <li v-for="(one, i) in latest" :key="one.id" class="show" :class="{ current: current === i }" @focusin="show(i)">
           <div class="facts">
-            <p class="when"><time :datetime="one.date">{{ one.when ? text(one.when) : formatDate(one.date, locale) }}</time><span v-if="one.series"> · {{ text(one.series) }}</span></p>
+            <p class="when"><time :datetime="isoDate(one)">{{ one.when ? text(one.when) : formatDate(one.date, locale) }}</time><span v-if="one.series"> · {{ text(one.series) }}</span></p>
             <h3><NuxtLink :to="localePath(`/shows#${one.id}`)">{{ text(one.title) }}</NuxtLink></h3>
             <p class="where" lang="en">{{ one.venue }}, {{ one.city }}</p>
             <p v-if="one.line" class="line">{{ text(one.line) }}</p>
@@ -125,6 +128,7 @@ ol { display: grid; gap: 5rem; margin-top: 2.5rem; }
 .where { color: var(--color-dim); }
 .line { display: none; max-width: 30rem; font-size: 1.15rem; }
 h3 { font-size: clamp(2.7rem, 6vw, 6rem); line-height: var(--tight); }
+h3:lang(zh) { word-break: keep-all; overflow-wrap: anywhere; }
 h3 a { color: inherit; text-decoration: none; }
 h3 a:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.12em; }
 .actions { display: flex; flex-wrap: wrap; gap: 0.8rem; margin-top: 0.8rem; }
@@ -143,12 +147,26 @@ h3 a:hover { text-decoration: underline; text-decoration-thickness: 2px; text-un
   .line { display: block; }
 }
 
-/* With motion, all shows hang in the same place, and scrolling tears one after the other off the wall. */
-@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
-  .board { height: calc((1 + var(--steps)) * 100svh); }
-  .wall { position: sticky; top: 0; display: grid; grid-template-rows: auto minmax(0, 1fr); height: 100svh; padding-block: clamp(1.4rem, 5svh, 3.5rem); overflow: clip; }
-  ol { grid-template-rows: minmax(0, 1fr); gap: 0; min-height: 0; margin-top: clamp(1rem, 2.5svh, 2rem); }
-  .show { grid-area: 1 / 1; grid-template-rows: minmax(0, 1fr) auto; min-height: 0; pointer-events: none; }
+/*
+ * With motion, all shows hang in the same place, and scrolling tears one after the other off the wall. The wall is as
+ * high as the window without the address bar of a phone (lvh), and everything on it fits into the window with it (svh).
+ */
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) and (min-height: 26rem) {
+  .board { height: calc(100lvh + var(--steps) * 100svh); }
+  .wall {
+    position: sticky;
+    top: 0;
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr);
+    height: 100lvh;
+    padding-block: clamp(1.4rem, 5svh, 3.5rem) calc(clamp(1.4rem, 5svh, 3.5rem) + 100lvh - 100svh);
+    overflow: clip;
+  }
+  /* The longest text decides for all how much room the posters have. Otherwise one would cover the text of another. */
+  ol { grid-template-rows: minmax(0, 1fr) auto; gap: 0; min-height: 0; margin-top: clamp(1rem, 2.5svh, 2rem); }
+  .show { grid-area: 1 / 1 / 3 / 2; grid-template-rows: subgrid; min-height: 0; pointer-events: none; }
+  /* At the end there is no poster to cover anything, and more to say. */
+  .next { grid-template-rows: minmax(0, 1fr) auto; }
   .show.current { pointer-events: auto; }
   .show:not(:first-child) { --on: 0; }
   .facts { opacity: var(--on, 1); transform: translateY(calc((1 - var(--on, 1)) * 1.2rem)); }
@@ -162,7 +180,8 @@ h3 a:hover { text-decoration: underline; text-decoration-thickness: 2px; text-un
   canvas { display: block; position: absolute; inset: 0; width: 100%; height: 100%; visibility: hidden; pointer-events: none; }
 
   @media (min-width: 62rem) {
-    .show { grid-template: minmax(0, 1fr) / 1fr 1fr; }
+    ol { grid-template-rows: minmax(0, 1fr); }
+    .show { grid-area: 1 / 1; grid-template: minmax(0, 1fr) / 1fr 1fr; }
     .facts { align-self: end; padding-bottom: 6svh; }
     .poster { grid-column: 2; }
   }
