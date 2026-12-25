@@ -1,0 +1,70 @@
+import { rm } from 'node:fs/promises'
+import { join } from 'node:path'
+
+/** `/` on jfouiuc.org. The workflow sets another one only if the custom domain is ever removed. */
+const base = process.env.NUXT_APP_BASE_URL || '/'
+
+export default defineNuxtConfig({
+  modules: ['@nuxt/ui', '@nuxtjs/seo'],
+  css: ['~/assets/css/main.css'],
+  compatibilityDate: '2026-12-24',
+  devtools: { enabled: false },
+  telemetry: false,
+
+  app: {
+    head: {
+      htmlAttrs: { lang: 'en' },
+      viewport: 'width=device-width, initial-scale=1, viewport-fit=cover',
+      meta: [
+        { name: 'theme-color', content: '#070708' },
+        { name: 'color-scheme', content: 'dark' },
+      ],
+      link: [
+        { rel: 'icon', href: `${base}favicon.ico`, sizes: '32x32' },
+        { rel: 'icon', href: `${base}favicon.svg`, type: 'image/svg+xml' },
+        { rel: 'apple-touch-icon', href: `${base}apple-touch-icon.png` },
+        { rel: 'manifest', href: `${base}site.webmanifest` },
+      ],
+    },
+  },
+
+  site: {
+    url: 'https://jfouiuc.org',
+    name: 'Jasmine Field Orchestra',
+    description: 'The Jasmine Field Orchestra (JFO) is a student-led music community at the University of Illinois Urbana-Champaign: symphonic music, a modern Chinese orchestra, a choir and live bands.',
+    defaultLocale: 'en',
+    trailingSlash: false,
+  },
+
+  // Fonts are served from this site, and the page is always dark, like a stage.
+  ui: { fonts: false, colorMode: false, experimental: { componentDetection: true } },
+
+  // GitHub Pages has no server, so every icon has to be inside the bundle.
+  icon: { provider: 'none', clientBundle: { scan: true } },
+
+  // Share pictures are made by scripts/share.mjs. Skew protection needs a server.
+  ogImage: { enabled: false },
+  skewProtection: false,
+
+  experimental: {
+    // Renders app/error.vue into 404.html.
+    prerenderErrorPages: true,
+    // No page loads data, so there is nothing to extract.
+    payloadExtraction: false,
+  },
+
+  nitro: {
+    preset: 'github_pages',
+    // Writes about.html instead of about/index.html. GitHub Pages then answers /about and the old /about.html.
+    prerender: { autoSubfolderIndex: false },
+  },
+
+  typescript: { tsConfig: { include: ['../tests/**/*'] } },
+
+  hooks: {
+    // Nuxt 5.0.0-alpha.1 leaves Vite's internal manifest in the public folder.
+    'nitro:init'(nitro) {
+      nitro.hooks.hook('compiled', () => rm(join(nitro.options.output.publicDir, 'manifest.json'), { force: true }))
+    },
+  },
+})
