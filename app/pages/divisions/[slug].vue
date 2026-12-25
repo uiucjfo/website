@@ -156,7 +156,7 @@ const pieces = computed(() => division.pieces.map(({ title, original, lang = 'zh
   .about, .played, .join { grid-template-columns: 5fr 7fr; }
   .played li { grid-template-columns: 1fr 1fr; align-items: baseline; }
   .programs { grid-template-columns: 4fr 7fr; }
-  .pieces { position: sticky; top: 3rem; align-self: start; }
+  .pieces { position: sticky; top: calc(var(--bar) + 2rem); align-self: start; transition: top var(--slide); }
   /* The photographs keep their shape and change their place, like prints on a table. */
   .photos :deep(picture:nth-child(3n + 2)) { width: 76%; justify-self: end; }
   .photos :deep(picture:nth-child(3n)) { width: 88%; }

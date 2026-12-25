@@ -103,7 +103,7 @@ details a { text-underline-offset: 0.25em; }
   .opening { grid-template-columns: 1.7fr 1fr; align-items: end; }
   .how, .dues, .team, .questions { grid-template-columns: 5fr 7fr; }
   .dues dl { grid-template-columns: 1fr 1fr; }
-  .questions h2, .how h2 { position: sticky; top: 3rem; align-self: start; }
+  .questions h2, .how h2 { position: sticky; top: calc(var(--bar) + 2rem); align-self: start; transition: top var(--slide); }
 }
 @media (prefers-reduced-motion: reduce) { summary svg, summary :deep(.iconify) { transition: none; } }
 </style>

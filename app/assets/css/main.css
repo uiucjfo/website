@@ -76,6 +76,13 @@
 
 :root:lang(zh) { --tight: 1.14; }
 
+/* Things that stick to the top of the window make room while the header is there. */
+:root { --bar: 0px; --slide: 0.35s; }
+@media (prefers-reduced-motion: reduce) { :root { --slide: 0s; } }
+:root:has(.header:not(.away)) { --bar: var(--header); }
+/* The page stands still behind the open menu. */
+:root:has(dialog[open]) { overflow: hidden; }
+
 @layer base {
   html {
     background: var(--color-stage);

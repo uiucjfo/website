@@ -31,6 +31,8 @@ pnpm typecheck
   `player.ts` (scroll and pointer), `posters.ts` (posters that are torn off), `loop.ts` (draws only while visible).
 - `PhotoStage.vue` opens the inner pages with one such scene.
 - Heights: pictures use `lvh` and texts `svh`, so that nothing stays empty or hidden when the address bar of a phone moves.
+- The header leaves on the way down and comes back on the way up (`app/utils/header.ts`). Anything that sticks to the top uses `top: calc(var(--bar) + …)`,
+  so that it makes room.
 - `app/plugins/focus.client.ts` moves the keyboard focus along when a link leads somewhere.
 - Generated and committed: `app/data/media.json`, `public/media/`, `app/assets/fonts/song-*.woff2`, `app/assets/css/song.css`. Change them with the
   scripts, not by hand.
