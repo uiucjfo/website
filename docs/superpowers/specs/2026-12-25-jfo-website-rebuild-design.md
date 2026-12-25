@@ -1,7 +1,7 @@
 # JFO website rebuild: design
 
 Date: December 25, 2026
-Status: approved direction (four divisions, no playable instrument). The centerpiece described here replaces the one that was turned down.
+Status: the owner approved the rebuild with four divisions and turned down the first centerpiece, a playable instrument. The centerpiece described here is its replacement and has not been seen by the owner yet. So the opening and the first scenes are built first and shown, before the rest of the home page depends on them. All other pages do not depend on it.
 
 ## Why
 
@@ -139,11 +139,12 @@ The 2026 text, version 1.0.2, word for word, set for reading, with a table of co
 
 ## Domains
 
-GitHub Pages serves one custom domain per site. `jfouiuc.org` stays that domain and needs no DNS change. `jfouiuc.com` gets a permanent (301) redirect in its own DNS service that keeps the path and has a certificate. Mail records of `jfouiuc.com` stay as they are, because `hello@jfouiuc.com` depends on them. The exact steps go into the documentation.
+GitHub Pages serves one custom domain per site. `jfouiuc.org` stays that domain and needs no DNS change. `jfouiuc.com` gets a permanent (301) redirect at ClouDNS, which offers that with a free certificate and an option to keep the path. Mail records of `jfouiuc.com` stay as they are, because `hello@jfouiuc.com` depends on them. The exact steps go into the documentation.
 
 ## Privacy
 
-- No names of members anywhere, including picture descriptions. Band and ensemble names are fine.
+- No names of members in our own text or picture descriptions. Band and ensemble names are fine. Two exceptions that are public already: the author line of the charter, which stays word for word, and names of composers and journalists.
+- Posters that print names of performers are not used.
 - Performers on stage rather than close-ups of the audience.
 - No pictures with a third party's watermark. No posters with working ticket codes or with university trademarks.
 - The repository is public: no internal documents, addresses, or file links in it.
@@ -159,5 +160,6 @@ Exact typefaces, spacing, camera moves, choice of photographs within the rules a
 | Next show dates | None shown |
 | Sign-up form | "Join" writes an email |
 | Official Chinese name of JFO | Not used. Only the division names, which are on the official division logos |
-| Is charter 1.0.2 ratified? | Published as the current version |
+| Is charter 1.0.2 ratified? | Published as the current version. Where it differs from older texts (who may join, core values), the charter page shows the charter and all other pages follow it on who may join |
 | Photo credits | None shown until known |
+| Launch date | None. The site is delivered as a draft pull request. The owner switches Pages to "GitHub Actions" first and merges afterwards |

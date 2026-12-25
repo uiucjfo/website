@@ -32,6 +32,10 @@
 4. An old address with an anchor or an extension, such as `/charter.html#article-iii`: right page, right place, heading not under the header. (Task 5)
 5. A show added by a later officer without a poster or without a recording: the page still looks finished. (Task 3)
 
+## Order
+
+After Task 1, a first version of the opening and the first scenes (parts of Tasks 2, 6 and 7) is built and shown to the owner. Then the tasks follow in order.
+
 ---
 
 ### Task 1: Project that builds to static files
