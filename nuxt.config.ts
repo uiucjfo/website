@@ -1,4 +1,4 @@
-import { rm } from 'node:fs/promises'
+import { cp, readdir, rm } from 'node:fs/promises'
 import { join } from 'node:path'
 
 /** `/` on jfouiuc.org. The workflow sets another one only if the custom domain is ever removed. */
@@ -72,9 +72,17 @@ export default defineNuxtConfig({
   typescript: { tsConfig: { include: ['../tests/**/*'] } },
 
   hooks: {
-    // Nuxt 5.0.0-alpha.1 leaves Vite's internal manifest in the public folder.
     'nitro:init'(nitro) {
-      nitro.hooks.hook('compiled', () => rm(join(nitro.options.output.publicDir, 'manifest.json'), { force: true }))
+      const { publicDir } = nitro.options.output
+      // GitHub Pages answers /about with about.html, but /about/ only with about/index.html. People type both.
+      nitro.hooks.hook('prerender:done', async () => {
+        for (const file of await readdir(publicDir, { recursive: true })) {
+          const page = /^(?!200$|404$)((?:.+\/)?(?!index$)[^/.]+)$/.exec(file.replace(/\.html$/, ''))
+          if (page && file.endsWith('.html')) await cp(join(publicDir, file), join(publicDir, page[1]!, 'index.html'))
+        }
+      })
+      // Nuxt 5.0.0-alpha.1 leaves Vite's internal manifest in the public folder.
+      nitro.hooks.hook('compiled', () => rm(join(publicDir, 'manifest.json'), { force: true }))
     },
   },
 })

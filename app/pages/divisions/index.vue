@@ -3,7 +3,7 @@ import { divisions } from '~/data/divisions'
 
 const { t, locale } = useI18n()
 const text = useText()
-const localePath = useLocalePath()
+const localePath = usePath()
 usePage({ title: () => t('divisions.title'), description: () => t('divisions.description'), share: 'divisions', path: [{ name: t('pages.divisions') }] })
 </script>
 
@@ -30,7 +30,7 @@ usePage({ title: () => t('divisions.title'), description: () => t('divisions.des
 .divisions { padding-top: var(--header); }
 header { display: grid; gap: 0.8rem 4rem; padding: clamp(1.5rem, 4svh, 3rem) var(--gutter) clamp(1.8rem, 4.5svh, 3.2rem); }
 
-a { position: relative; display: grid; grid-template-rows: 1fr auto; align-content: end; height: 62svh; min-height: 24rem; padding: 1.6rem var(--gutter); overflow: clip; color: inherit; text-decoration: none; }
+a { position: relative; isolation: isolate; display: grid; grid-template-rows: 1fr auto; align-content: end; height: 62svh; min-height: 24rem; padding: 1.6rem var(--gutter); overflow: clip; color: inherit; text-decoration: none; }
 a :deep(img) { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; transition: transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1); }
 a::before { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(to top, #000000f0, #00000080 34%, #00000000 62%); }
 a:focus-visible { outline-offset: -6px; }

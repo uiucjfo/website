@@ -3,7 +3,7 @@ import { divisionLinks, morePages } from '~/data/navigation'
 import { profiles, site } from '~/data/site'
 
 const text = useText()
-const localePath = useLocalePath()
+const localePath = usePath()
 </script>
 
 <template>

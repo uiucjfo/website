@@ -6,7 +6,7 @@ const props = withDefaults(defineProps<{
   main?: boolean
 }>(), { main: false })
 
-const localePath = useLocalePath()
+const localePath = usePath()
 const target = computed(() => (props.to.startsWith('/') ? localePath(props.to) : props.to))
 </script>
 

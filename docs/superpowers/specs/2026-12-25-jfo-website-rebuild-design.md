@@ -23,6 +23,8 @@ It is also the official face of JFO for sponsors, partners and the university, s
 - The charter and the core content stay mainly the same. More may be added from research.
 - No Stripe. Members are told to watch their email about membership payment.
 - Two domains: `jfouiuc.org` and `jfouiuc.com`.
+- Two languages, English and Chinese. English is the default.
+- Upcoming events are announced on `https://oes.events/jfouiuc`. The site sends visitors there.
 - Very good SEO.
 
 ## The idea: from the seats to the stage
@@ -63,28 +65,32 @@ It has failed, even if it works, when:
 | `/charter` | The charter |
 | `404` | A way back |
 
-Header: logo, Divisions, Shows, About, and Join as a button. On phones, a full-screen menu. Footer: all pages including the charter (nothing links to it today), email, social profiles, the RSO line and the copyright line.
+Every page exists twice: in English at the short address, and in Chinese below `/zh`. Nobody is sent to a language automatically. A link in header, menu and footer leads to the same page in the other language.
+
+Header: logo, Divisions, Shows, About, the other language, and Join as a button. On phones, a full-screen menu. Footer: all pages including the charter (nothing links to it today), email, social profiles, the RSO line and the copyright line.
 
 The old addresses `/about.html`, `/membership.html` and `/charter.html` keep working and are the same page as the new ones. The dead News link goes away.
 
 ### Home, top to bottom
 
-1. **Opening.** Full-screen concert film, silent, 10 to 15 seconds, looping, all shots from the audience's side. Large title, the line "Harmonizing cultures, uniting passions", one sentence that says what JFO is, and two actions: Join, and See the shows. A visible pause button.
+1. **Opening.** Full-screen concert film, silent, 7 seconds, looping, from the audience's side. Large title, the line "Harmonizing cultures, uniting passions", one sentence that says what JFO is, and two actions: Join, and See the shows. A visible pause button.
 2. **The seats.** A photograph from inside the crowd. The camera passes over the heads. The text says who JFO is.
-3. **The stage, four times.** For each division a wide view, then a close one: conductor and orchestra, then violins; the Chinese orchestra, then guzheng; the choir and conductor, then singers; beams over the band, then the singer in front of the JFO drum kit. With each: English and Chinese name, one sentence, what is played there, and a link to its page.
+3. **The stage, four times.** For each division a wide view, then a close one: conductor and orchestra, then violins; the Chinese orchestra, then pipa players; the choir and conductor, then singers; beams over the band, then the singer in front of the JFO drum kit. With each: English and Chinese name, one sentence, what is played there, and a link to its page.
 4. **The view from up here.** The guitarist and the phone lights. The invitation to join.
-5. **Recent shows.** Real posters pasted over each other like on a campus kiosk. Each one peels away in 3D and uncovers the show before it, with name, date, place and one line. Works with scroll, buttons and keys.
+5. **What you missed.** Real posters pasted over each other like on a campus kiosk. Each one is torn off in 3D and uncovers the show before it, with name, date, place and one line. Works with scroll and keyboard. At the end the wall is empty: "The next poster goes here", with the way to the events page.
 6. **What was written about JFO**: one real press quote with its source.
 
-A visitor who does not want the ride can skip it: the header is always there, and a "Skip to shows" link sits at the start of the journey.
+A visitor who does not want the ride can skip it: "See the shows" at the start jumps over it, and the header comes back with the first movement upwards.
+
+On the Chinese page the names of the divisions stand upright and large, like the writing on a banner, and the English names accompany them.
 
 ### Division pages
 
-Opening photograph as a 3D scene, the English and Chinese name, what the division is, its instruments or voices, pieces it has really played, a photo gallery that opens large, its past shows, and how to join. The Live Bands page lists the current bands by name in large type.
+Opening photograph as a 3D scene, the English and Chinese name, what the division is, its instruments or voices, pieces it has really played, large photographs, its past shows, and how to join. The Live Bands page lists the current bands by name in large type.
 
 ### Shows
 
-Data-driven. Upcoming shows appear first once somebody adds one; with none, the page says where dates are announced. Past shows have poster or photo, date, place, one line, and a link to the recording where there is one. Smaller appearances are a plain list. Only facts confirmed by a poster, a program or a public calendar are used. Where sources disagree, the page stays less precise instead of guessing.
+Data-driven. The page begins with the way to the events page, where dates and tickets are. Below it is what has been played. Past shows have poster or photo, date, place, one line, and a link to the recording where there is one. Smaller appearances are a plain list. Only facts confirmed by a poster, a program or a public calendar are used. Where sources disagree, the page stays less precise instead of guessing.
 
 ### Membership
 
@@ -92,7 +98,7 @@ Who can join (enrolled UIUC students), how (auditions or interest meetings per d
 
 ### Charter
 
-The 2026 text, version 1.0.2, word for word, set for reading, with a table of contents that follows along, linkable sections and a print layout.
+The 2026 text, version 1.0.2, word for word, set for reading, with a table of contents that follows along, linkable sections and a print layout. The Chinese page shows a translation and says that the English text counts. A test compares both clause by clause.
 
 ## Look
 
@@ -114,7 +120,7 @@ The 2026 text, version 1.0.2, word for word, set for reading, with a table of co
 
 ## Technical decisions
 
-- Start from versions already proven together on GitHub Pages: Nuxt 5.0.0-alpha.1, Nitro 3, Nuxt UI 4.13.3, Tailwind 4.3.5, pnpm. All pinned. If the alpha blocks something, fall back to Nuxt 4.7.1 with `compatibilityVersion: 5`.
+- Start from versions already proven together on GitHub Pages: Nuxt 5.0.0-alpha.1, Nitro 3, Nuxt UI 4.13.3, Nuxt I18n 10.8.0, Tailwind 4.3.5, pnpm. All pinned. If the alpha blocks something, fall back to Nuxt 4.7.1 with `compatibilityVersion: 5`.
 - three.js for the two 3D moments (photograph scenes, peeling posters), loaded only when needed.
 - Depth maps are made once, offline, and committed as small grayscale pictures. Nothing is computed by an AI model in the visitor's browser.
 - Photographs and film are prepared offline too: AVIF and WebP in several widths, H.264 and AV1/VP9 film in two sizes. Originals stay out of the repository.
@@ -134,7 +140,8 @@ The 2026 text, version 1.0.2, word for word, set for reading, with a table of co
 
 - Own title, description, canonical address and share picture for every page.
 - Structured data: the organization as a music group with founding year, email, logo and profiles; site; breadcrumbs; events with confirmed date and place; questions. The old markup called the University of Illinois JFO's parent organization. Student organizations are not units of the university, so that is removed.
-- Sitemap with pictures, robots file, web manifest, icons from the flame logo.
+- Both languages name each other (`hreflang`), with English for everybody else.
+- Sitemap per language with pictures, robots file, web manifest, icons from the flame logo.
 - One canonical domain, `https://jfouiuc.org`.
 
 ## Domains
@@ -157,9 +164,9 @@ Exact typefaces, spacing, camera moves, choice of photographs within the rules a
 
 | Question | Default |
 | --- | --- |
-| Next show dates | None shown |
 | Sign-up form | "Join" writes an email |
-| Official Chinese name of JFO | Not used. Only the division names, which are on the official division logos |
+| Official Chinese name of JFO | "Jasmine Field Orchestra" in both languages. Division names are the ones on the official division logos |
+| Chinese texts | Translated for this site. Somebody from JFO should read them once, above all the charter |
 | Is charter 1.0.2 ratified? | Published as the current version. Where it differs from older texts (who may join, core values), the charter page shows the charter and all other pages follow it on who may join |
 | Photo credits | None shown until known |
 | Launch date | None. The site is delivered as a draft pull request. The owner switches Pages to "GitHub Actions" first and merges afterwards |

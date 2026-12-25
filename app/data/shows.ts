@@ -73,7 +73,7 @@ export const shows: readonly Show[] = [
   },
   {
     id: 'fall-concert-2025',
-    title: { en: 'Fall Concert with VGMC', zh: '与 VGMC 的秋季音乐会' },
+    title: { en: 'Fall Concert with VGMC', zh: 'JFO 与 VGMC 秋季音乐会' },
     series: { en: 'Joint concert', zh: '联合音乐会' },
     date: '2025-11-08',
     start: '19:00',

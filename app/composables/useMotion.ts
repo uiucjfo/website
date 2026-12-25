@@ -11,6 +11,18 @@ export function useStill() {
   return still
 }
 
+/** Whether the browser can draw 3D. Asked before the code for it is loaded. */
+export function hasWebGL() {
+  try {
+    const context = document.createElement('canvas').getContext('webgl2')
+    context?.getExtension('WEBGL_lose_context')?.loseContext()
+    return !!context
+  }
+  catch {
+    return false
+  }
+}
+
 /** Runs something once the page has loaded and the browser has nothing better to do. Gives back a way to call it off. */
 export function whenIdle(run: () => void) {
   let handle = 0

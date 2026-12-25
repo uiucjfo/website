@@ -74,6 +74,8 @@
   --ui-primary: var(--color-lit);
 }
 
+:root:lang(zh) { --tight: 1.14; }
+
 @layer base {
   html {
     background: var(--color-stage);
@@ -89,8 +91,6 @@
     line-height: 1.6;
     -webkit-font-smoothing: antialiased;
   }
-
-  html:lang(zh) { --tight: 1.14; }
 
   h1, h2, h3 {
     font-family: var(--font-display);

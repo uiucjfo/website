@@ -28,6 +28,7 @@ function end() {
 }
 
 async function start() {
+  if (!hasWebGL()) return
   const { play } = await import('~/three/player')
   if (!root.value || !canvas.value) return
   stop = play({
@@ -57,7 +58,7 @@ watch(still, value => value && end())
 <template>
   <header ref="root" class="photo-stage" :class="{ live, away }">
     <div class="picture full-photo">
-      <SitePicture :id="id" priority sizes="(max-aspect-ratio: 3/4) 160vh, max(108vw, 162vh)" />
+      <SitePicture :id="id" priority sizes="(max-aspect-ratio: 3/4) 66vh, max(108vw, 162vh)" />
       <canvas ref="canvas" aria-hidden="true" />
     </div>
     <div class="frame"><slot /></div>
@@ -71,5 +72,6 @@ watch(still, value => value && end())
 canvas { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity 0.9s; }
 .live canvas { opacity: 1; }
 .live :deep(picture) { visibility: hidden; transition: visibility 0s 0.9s; }
-.frame { position: relative; height: 100%; padding: calc(var(--header) + 1.5svh) var(--gutter) max(2.25rem, 4.5svh); }
+/* Its own layer, so that a shade behind the text lies in front of the photograph. */
+.frame { position: relative; z-index: 0; height: 100%; padding: calc(var(--header) + 1.5svh) var(--gutter) max(2.25rem, 4.5svh); }
 </style>

@@ -42,6 +42,7 @@ function end() {
 }
 
 async function start() {
+  if (!hasWebGL()) return
   const { play } = await import('~/three/player')
   const element = root.value
   if (!element || !canvas.value) return
@@ -203,7 +204,7 @@ h1 { max-width: 6em; font-size: min(22.8vw, 14svh); line-height: 0.96; }
 .whole { white-space: nowrap; }
 .words { max-width: 39rem; }
 .words h2 { font-size: clamp(3.4rem, 8vw, 7rem); line-height: 0.94; }
-.words p:not(.plays) { margin-top: 1.1rem; font-size: clamp(1.06rem, 1.3vw, 1.22rem); }
+.words p:not(.plays) { max-width: 34rem; margin-top: 1.1rem; font-size: clamp(1.06rem, 1.3vw, 1.22rem); }
 .words .action { margin-top: 1.7rem; }
 .plays { font-family: var(--font-display); font-weight: 500; font-size: clamp(2.1rem, 4.1vw, 3.7rem); line-height: 1.06; text-wrap: balance; }
 
@@ -215,6 +216,10 @@ h1 { max-width: 6em; font-size: min(22.8vw, 14svh); line-height: 0.96; }
 .chinese .tagline { margin-top: 1.4rem; font-family: var(--font-display); font-size: clamp(1.75rem, 3.3vw, 3.2rem); line-height: 1.2; letter-spacing: 0.06em; }
 .chinese .words h2 { font-size: clamp(3rem, 6vw, 5.6rem); line-height: 1.12; }
 
+@media (max-width: 47.99rem) {
+  /* The upright names reach further down than the English ones. */
+  .chinese .name::before { background: linear-gradient(#000000bf var(--more), #00000000 calc(var(--more) + 52svh)), linear-gradient(90deg, #0000009e, #00000000 46%), linear-gradient(to top, #000000d9 var(--more), #00000000 calc(var(--more) + 40svh)); }
+}
 @media (min-width: 48rem) {
   h1 { font-size: min(15.2vw, 25svh); line-height: 0.93; letter-spacing: -0.018em; }
   .foot { grid-template-columns: 1fr auto; align-items: end; }
@@ -223,6 +228,6 @@ h1 { max-width: 6em; font-size: min(22.8vw, 14svh); line-height: 0.96; }
   /* There is room beside the text. The other side stays as bright as it was. */
   .low::before { background: radial-gradient(115% 125svh at 0% calc(var(--more) + 100svh), #000000e6, #000000bd 34%, #00000000 68%); }
   .right.low::before { background: radial-gradient(115% 125svh at 100% calc(var(--more) + 100svh), #000000e6, #000000bd 34%, #00000000 68%); }
-  .high::before { background: radial-gradient(110% 130svh at 0% calc(var(--more) + 12svh), #000000d9, #000000a6 36%, #00000000 66%); }
+  .high::before { background: radial-gradient(112% 134svh at 0% calc(var(--more) + 14svh), #000000e6, #000000c9 38%, #00000000 68%); }
 }
 </style>

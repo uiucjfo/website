@@ -12,7 +12,7 @@ interface Page {
 /** What search engines and messengers show of a page. */
 export function usePage(page: Page) {
   const { locale } = useI18n()
-  const localePath = useLocalePath()
+  const localePath = usePath()
   const { url } = useSiteConfig()
   const image = () => `${url}/media/share/${page.share}-${locale.value}.jpg`
   useSeoMeta({

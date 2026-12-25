@@ -4,7 +4,7 @@ import { profiles, site } from '~/data/site'
 
 const { t } = useI18n()
 const text = useText()
-const localePath = useLocalePath()
+const localePath = usePath()
 const { url } = useSiteConfig()
 
 // Who JFO is, for search engines. A student organization is not part of the university, so nothing here says so.
@@ -39,12 +39,12 @@ useHead(() => ({
 </script>
 
 <template>
-  <UApp :toaster="null">
+  <div>
     <a class="skip" href="#main">{{ $t('site.skip') }}</a>
     <SiteHeader />
     <main id="main" tabindex="-1"><slot /></main>
-    <SiteFooter />
-  </UApp>
+    <LazySiteFooter hydrate-on-visible />
+  </div>
 </template>
 
 <style scoped>

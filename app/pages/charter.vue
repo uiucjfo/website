@@ -2,7 +2,7 @@
 import { edition, loadCharter } from '~/data/charter'
 
 const { t, locale } = useI18n()
-const localePath = useLocalePath()
+const localePath = usePath()
 usePage({ title: () => t('charter.title'), description: () => t('charter.description'), share: 'charter', path: [{ name: t('pages.charter') }] })
 const { articles } = await loadCharter(locale.value)
 

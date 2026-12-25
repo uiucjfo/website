@@ -4,15 +4,17 @@ import { profiles, site } from '~/data/site'
 
 const route = useRoute()
 const text = useText()
-const localePath = useLocalePath()
+const localePath = usePath()
 const here = (to: string) => (route.path === localePath(to) || route.path.startsWith(`${localePath(to)}/`) ? 'page' : undefined)
 
 const menu = useTemplateRef('menu')
 const open = ref(false)
+// The button also works by itself (`command`) in new browsers, even before this script has arrived.
 function show() {
-  menu.value?.showModal()
+  if (!menu.value?.open) menu.value?.showModal()
   open.value = true
 }
+onMounted(() => { open.value = !!menu.value?.open })
 // Closing gives the focus back to the button, the browser does that for dialogs.
 const hide = () => menu.value?.close()
 watch(() => route.fullPath, hide)
@@ -21,7 +23,8 @@ watch(() => route.fullPath, hide)
 const away = ref(false)
 const scrolled = ref(false)
 onMounted(() => {
-  let before = scrollY
+  // Somebody who arrives in the middle of a page came from above.
+  let before = 0
   const follow = () => {
     const now = Math.max(0, scrollY)
     scrolled.value = now > 40
@@ -45,12 +48,12 @@ onMounted(() => {
       <NuxtLink :to="localePath('/membership')" class="join" :aria-current="here('/membership')">{{ $t('pages.join') }}</NuxtLink>
     </nav>
 
-    <button type="button" class="open" aria-haspopup="dialog" :aria-expanded="open" @click="show">{{ $t('site.menu') }}</button>
+    <button type="button" class="open" aria-haspopup="dialog" :aria-expanded="open" command="show-modal" commandfor="menu" @click="show">{{ $t('site.menu') }}</button>
 
-    <dialog ref="menu" class="menu" :aria-label="$t('site.menu')" @close="open = false">
+    <dialog id="menu" ref="menu" class="menu" :aria-label="$t('site.menu')" @close="open = false">
       <div class="top">
         <SiteLogo />
-        <button type="button" class="close" autofocus @click="hide">{{ $t('site.close') }}</button>
+        <button type="button" class="close" autofocus command="close" commandfor="menu" @click="hide">{{ $t('site.close') }}</button>
       </div>
       <nav :aria-label="$t('site.menu')">
         <ul class="large">

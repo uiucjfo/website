@@ -16,7 +16,7 @@ const { locale } = useI18n()
 <style scoped>
 .names { display: grid; grid-template-columns: 1fr auto; column-gap: 1rem; align-items: start; }
 
-.en .own { max-width: 6.2em; font-size: clamp(4rem, min(19vw, 13svh), 6.4rem); line-height: 0.9; }
+.en .own { max-width: 6.2em; font-size: min(16.4vw, 13svh, 6.4rem); line-height: 0.9; }
 .en .other { writing-mode: vertical-rl; font-family: var(--font-song); font-size: clamp(2.3rem, 5.6vw, 5.4rem); line-height: 1; letter-spacing: 0.08em; }
 
 .zh .own { justify-self: start; writing-mode: vertical-rl; font-size: min(21vw, 15.5svh); line-height: 1; letter-spacing: 0.02em; }

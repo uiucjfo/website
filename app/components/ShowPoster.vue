@@ -1,6 +1,6 @@
 <script setup lang="ts">
 /** A poster that turns towards the pointer, like a card in the hand. */
-defineProps<{ id: string, sizes?: string }>()
+defineProps<{ id: string, sizes?: string, priority?: boolean }>()
 
 const sheet = useTemplateRef('sheet')
 const still = useStill()
@@ -17,7 +17,7 @@ const rest = () => sheet.value?.style.removeProperty('transform')
 <template>
   <div class="hold" @pointermove="turn" @pointerleave="rest">
     <div ref="sheet" class="sheet">
-      <SitePicture :id="id" :sizes="sizes ?? '(min-width: 62rem) 32vw, 88vw'" />
+      <SitePicture :id="id" :priority="priority" :sizes="sizes ?? '(min-width: 62rem) 32vw, 88vw'" />
     </div>
   </div>
 </template>

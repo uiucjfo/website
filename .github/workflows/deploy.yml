@@ -30,6 +30,8 @@ jobs:
       - run: pnpm build
       - run: pnpm exec playwright install --with-deps chromium
       - run: pnpm test:e2e
+      # Only a hint. Missing characters are shown in another typeface.
+      - run: pnpm fonts --check
       - uses: actions/upload-pages-artifact@v5
         if: github.event_name != 'pull_request'
         with:

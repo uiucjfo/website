@@ -66,6 +66,7 @@ const en = {
     sings: 'Who sings',
     pieces: 'From our programs',
     bands: 'Playing this season',
+    played: 'On stage',
     write: 'Write to us',
     next: 'Next division',
   },

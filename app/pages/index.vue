@@ -6,7 +6,7 @@ usePage({ title: () => t('home.title'), description: () => t('nuxtSiteConfig.des
 <template>
   <div>
     <HomeStage />
-    <HomePosters />
-    <HomePress />
+    <LazyHomePosters :hydrate-on-visible="{ rootMargin: '150% 0px' }" />
+    <LazyHomePress hydrate-never />
   </div>
 </template>

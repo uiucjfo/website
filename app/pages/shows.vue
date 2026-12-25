@@ -46,8 +46,8 @@ useSchemaOrg(main.map(show => ({
     </header>
 
     <h2 class="past">{{ t('shows.past') }}</h2>
-    <article v-for="show in main" :id="show.id" :key="show.id" class="show">
-      <ShowPoster v-if="show.poster" :id="show.poster" class="poster lights-up" />
+    <article v-for="(show, i) in main" :id="show.id" :key="show.id" class="show">
+      <ShowPoster v-if="show.poster" :id="show.poster" :priority="!i" class="poster" :class="{ 'lights-up': i }" />
       <div class="facts">
         <p class="when"><time :datetime="show.date">{{ day(show) }}</time><span v-if="show.series"> · {{ text(show.series) }}</span></p>
         <h3>{{ text(show.title) }}</h3>

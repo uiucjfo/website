@@ -10,7 +10,7 @@ const latest = latestFirst(shows).filter(show => show.poster && show.kind === 'm
 
 const { t, locale } = useI18n()
 const text = useText()
-const localePath = useLocalePath()
+const localePath = usePath()
 
 const root = useTemplateRef('root')
 const canvas = useTemplateRef('canvas')
@@ -46,12 +46,17 @@ function end() {
 
 onMounted(() => {
   follow()
+  // Somebody was faster than this script and is already on one of the links.
+  const items = [...root.value!.querySelectorAll('.show')]
+  const reached = items.findIndex(item => item.contains(document.activeElement))
+  if (reached >= 0) show(reached)
   addEventListener('scroll', follow, { passive: true })
   addEventListener('resize', follow)
   // The posters are only prepared when the visitor comes close.
   near = new IntersectionObserver(async ([entry]) => {
     if (!entry!.isIntersecting || still.value) return
     near!.disconnect()
+    if (!hasWebGL()) return
     const { hangPosters } = await import('~/three/posters')
     if (!root.value || !canvas.value) return
     try {
@@ -86,7 +91,7 @@ watch(still, value => value && end())
         <li v-for="(one, i) in latest" :key="one.id" class="show" :class="{ current: current === i }" @focusin="show(i)">
           <div class="facts">
             <p class="when"><time :datetime="one.date">{{ one.when ? text(one.when) : formatDate(one.date, locale) }}</time><span v-if="one.series"> · {{ text(one.series) }}</span></p>
-            <h3><NuxtLink :to="localePath({ path: '/shows', hash: `#${one.id}` })">{{ text(one.title) }}</NuxtLink></h3>
+            <h3><NuxtLink :to="localePath(`/shows#${one.id}`)">{{ text(one.title) }}</NuxtLink></h3>
             <p class="where" lang="en">{{ one.venue }}, {{ one.city }}</p>
             <p v-if="one.line" class="line">{{ text(one.line) }}</p>
           </div>
