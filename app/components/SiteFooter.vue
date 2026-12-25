@@ -1,6 +1,9 @@
 <script setup lang="ts">
-import { allPages } from '~/data/navigation'
+import { divisionLinks, morePages } from '~/data/navigation'
 import { profiles, site } from '~/data/site'
+
+const text = useText()
+const localePath = useLocalePath()
 </script>
 
 <template>
@@ -15,18 +18,26 @@ import { profiles, site } from '~/data/site'
       </ul>
     </div>
 
-    <nav class="pages" aria-label="All pages">
-      <div v-for="group in allPages" :key="group.title">
-        <h2>{{ group.title }}</h2>
+    <nav class="pages" :aria-label="$t('site.pages')">
+      <div>
+        <h2>{{ $t('pages.divisions') }}</h2>
         <ul>
-          <li v-for="link in group.links" :key="link.to"><NuxtLink :to="link.to">{{ link.label }}</NuxtLink></li>
+          <li v-for="{ to, name } in divisionLinks" :key="to"><NuxtLink :to="localePath(to)">{{ text(name) }}</NuxtLink></li>
+        </ul>
+      </div>
+      <div>
+        <h2>JFO</h2>
+        <ul>
+          <li v-for="page in morePages" :key="page"><NuxtLink :to="localePath(`/${page}`)">{{ $t(`pages.${page}`) }}</NuxtLink></li>
+          <li><a :href="site.events">{{ $t('pages.events') }}</a></li>
+          <li><LanguageLink /></li>
         </ul>
       </div>
     </nav>
 
     <div class="legal">
-      <p>{{ site.status }}</p>
-      <p>© 2012–2026 Jasmine Field Orchestra</p>
+      <p>{{ $t('site.status') }}</p>
+      <p>© {{ site.founded }}–2026 Jasmine Field Orchestra</p>
     </div>
   </footer>
 </template>

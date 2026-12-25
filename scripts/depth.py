@@ -30,7 +30,7 @@ MAP_WIDTH = 768
 FILL_WIDTH = 960
 
 # All distances below are fractions of the height of the photograph.
-REACH = 0.026         # how far the near layer goes on around people, and the far layer behind their outline
+REACH = 0.026         # how far the near layer goes on around people
 UNDER = 0.13          # how far the far layer goes on behind people
 JUMP = 0.055          # difference in depth that makes an outline
 
@@ -106,34 +106,38 @@ def layers(depth):
     1  depth of the far layer: everything else, and what is behind people
     2  how opaque the near layer is
     3  where the far layer shows the filled-in picture instead of the photograph
+
+    As long as the camera has not moved, both together are the photograph again.
     """
     height = depth.shape[0]
-    size = lambda fraction: max(1, round(fraction * height))
-    edge = outlines(depth) > 0.35
-    on_edge_near = np.where(edge, cv2.dilate(depth, disc(3)), -1).astype(np.float32)
-    on_edge_far = np.where(edge, cv2.erode(depth, disc(3)), 2).astype(np.float32)
+    high, low = cv2.dilate(depth, disc(3)), cv2.erode(depth, disc(3))
+    outline = (outlines(depth) > 0.35) & (depth > (high + low) / 2)
 
-    around = cv2.dilate(on_edge_near, disc(size(REACH)))
-    rim = around - depth > JUMP * 0.7          # background right next to somebody nearer
-    near = np.where(rim, around, depth)
+    # For every pixel: how far away is the next outline, how near is the thing it belongs to, and what is behind it?
+    # An arm in front of a body has the body behind it, even if the wall is not far.
+    distance, label = cv2.distanceTransformWithLabels((~outline).astype(np.uint8), cv2.DIST_L2, 5, labelType=cv2.DIST_LABEL_PIXEL)
+    distance = distance / height
+    sides = np.zeros((2, label.max() + 1), np.float32)
+    sides[:, label[outline]] = high[outline], low[outline]
+    before, behind = sides[:, label]
 
-    behind = cv2.erode(on_edge_far, disc(size(REACH)))
-    far_side = np.where((behind < 1.5) & (depth - behind > JUMP * 0.7), behind, depth)
-    under = cv2.erode(on_edge_far, disc(size(UNDER)))
-    far = np.where(rim, far_side, np.where((under < 1.5) & (depth - under > JUMP * 0.7), under, depth))
-    covered = (depth - far > JUMP * 0.7).astype(np.uint8)
+    beside = before - depth > JUMP * 0.7                # background next to something nearer
+    covering = (depth - behind > JUMP * 0.7) & (distance < UNDER)
+    near = np.where(beside & (distance < REACH), before, depth)
+    far = np.where(covering, behind, depth)
     # Small leftovers of people would stick out of the background.
-    far = np.minimum(far, cv2.morphologyEx(far.astype(np.float32), cv2.MORPH_OPEN, disc(size(0.022))))
+    far = np.minimum(far, cv2.morphologyEx(far.astype(np.float32), cv2.MORPH_OPEN, disc(max(1, round(0.022 * height)))))
     # Behind people the background goes on evenly.
-    far = np.where(covered > 0, cv2.GaussianBlur(far.astype(np.float32), (0, 0), size(0.012)), far)
+    far = np.where(covering, cv2.GaussianBlur(far.astype(np.float32), (0, 0), 0.012 * height), far)
 
-    # Photographs are soft at outlines. The near layer keeps that soft rim, the far layer must not show it.
-    distance = cv2.distanceTransform(rim.astype(np.uint8), cv2.DIST_L2, 5) / height
-    opaque = 1 - ease(distance, REACH * 0.3, REACH * 0.68)
-    filled = np.maximum(covered, np.where(rim, 1 - ease(distance, REACH * 0.45, REACH * 0.72), 0))
+    # The near layer has faded out before its rim ends. Photographs are soft at outlines, so the far layer already shows
+    # the filled-in picture right beside people. Otherwise their soft edge would stay behind as a shadow.
+    opaque = np.where(beside & ~covering & (distance < REACH * 1.6), 1 - ease(distance, REACH * 0.42, REACH * 0.74), 1)
+    filled = np.where(covering, 1, np.where(beside, 1 - ease(distance, REACH * 0.24, REACH * 0.6), 0))
+    visible = ~covering & ~(beside & (distance < REACH * 0.6))
     maps = [cv2.GaussianBlur(m.astype(np.float32), (0, 0), blur) if blur else m.astype(np.float32)
-            for m, blur in ((near, 0), (far, 0.8), (opaque, 0.9), (filled, 0.9))]
-    return maps, far.astype(np.float32), rim & (distance < REACH * 0.6)
+            for m, blur in ((near, 0), (far, 0.8), (opaque, 0.8), (filled, 0.8))]
+    return maps, visible
 
 
 def spread_out(color, known):
@@ -153,27 +157,31 @@ def spread_out(color, known):
     return result
 
 
-def fill_in(picture, depth, far, rim, slices=9):
+def fill_in(picture, depth, far, filled, visible, slices=9):
     """
     The photograph as the far layer needs it. Behind a bow is the violin and not the curtain, so every slice of depth
     is filled in on its own, and each pixel takes the slice in which the far layer lies there.
+    `visible` is what the photograph shows of the far layer.
     """
     picture = picture.astype(np.float32)
-    clean = ~rim
     result, total = np.zeros_like(picture), np.zeros(depth.shape, np.float32)
     for middle in np.linspace(0, 1, slices):
         width = 1 / (slices - 1)
         weight = np.clip(1 - np.abs(far - middle) / width, 0, 1)
-        if weight.max() == 0:
-            continue
-        known = (np.clip(1.6 - np.abs(depth - middle) / width, 0, 1) * clean).astype(np.float32)
-        if known.sum() < 30:
+        known = (np.clip(1.6 - np.abs(depth - middle) / width, 0, 1) * visible).astype(np.float32)
+        if weight.max() == 0 or known.sum() < 30:
             continue
         result += spread_out(picture, known) * weight[..., None]
         total += weight
     result /= np.maximum(total, 1e-4)[..., None]
-    # Soft, like everything that is out of focus. No face stays recognizable in here.
-    return np.clip(cv2.GaussianBlur(result, (0, 0), picture.shape[1] / 260), 0, 255).astype(np.uint8)
+    # Soft, like everything that is out of focus. Then it is shifted so that it meets the photograph without a seam.
+    soft = picture.shape[1] / 260
+    result = cv2.GaussianBlur(result, (0, 0), soft)
+    result += spread_out(picture - result, visible.astype(np.float32))
+    # Where it is never seen, a blurred photograph makes the file small. The smoke takes its color from it.
+    needed = cv2.GaussianBlur(cv2.dilate(filled, disc(9)), (0, 0), 3)[..., None]
+    result = result * needed + cv2.GaussianBlur(picture, (0, 0), soft * 2) * (1 - needed)
+    return np.clip(result, 0, 255).astype(np.uint8)
 
 
 def relief(model, name):
@@ -193,12 +201,13 @@ def relief(model, name):
 
     small = (MAP_WIDTH, round(MAP_WIDTH * height / width))
     depth = crisp(cv2.resize(depth, small, interpolation=cv2.INTER_AREA))
-    maps, far, rim = layers(depth)
-    maps = np.vstack([(np.clip(m, 0, 1) * 255).round().astype(np.uint8) for m in maps])
+    maps, visible = layers(depth)
 
     size = (FILL_WIDTH, round(FILL_WIDTH * height / width))
-    filled = fill_in(cv2.resize(picture, size, interpolation=cv2.INTER_AREA), cv2.resize(depth, size),
-                     cv2.resize(far, size), cv2.resize(rim.astype(np.uint8), size, interpolation=cv2.INTER_NEAREST) > 0)
+    large = lambda a: cv2.resize(a.astype(np.float32), size)
+    filled = fill_in(cv2.resize(picture, size, interpolation=cv2.INTER_AREA),
+                     large(depth), large(maps[1]), large(maps[3]), large(visible) > 0.99)
+    maps = np.vstack([(np.clip(m, 0, 1) * 255).round().astype(np.uint8) for m in maps])
 
     for folder, image, quality in (('relief', maps, 90), ('fill', filled, 70)):
         path = OUT / folder / f'{name}.webp'

@@ -1,6 +1,12 @@
+<script setup lang="ts">
+const { t } = useI18n()
+usePage({ title: () => t('home.title'), description: () => t('nuxtSiteConfig.description'), share: 'home', plain: true })
+</script>
+
 <template>
   <div>
     <HomeStage />
-    <section id="shows" style="min-height: 60vh; padding: 6rem var(--gutter)"><h2 style="font-size: 5rem">Recent shows</h2></section>
+    <HomePosters />
+    <HomePress />
   </div>
 </template>

@@ -1,5 +1,5 @@
 /*
- * Reads app/data/charter.md, which is the text of the charter with a few marks:
+ * Reads the text of the charter in app/data/charter.en.md and charter.zh.md, which has a few marks:
  *
  *   # Article I: Title      ## 1.1 Section      ### A. Part of a section
  *   * item                  1. numbered item    three more spaces for an item inside of an item
@@ -28,20 +28,23 @@ export interface Section {
 
 export interface Article {
   id: string
-  /** Article I, or nothing for the preamble. */
+  /** Article I or 第一条, and nothing for the preamble. */
   label?: string
   title: string
   blocks: Block[]
   sections: Section[]
 }
 
-/** "Passion: We are ..." and "Step 1: Informal Resolution: Members ...". Beginnings with a comma are sentences. */
-const TERM = /^((?:Step \d+: )?[A-Z][^:,.]{1,64}): (.+)$/
+/** "Passion: We are ..." and "Step 1: Informal Resolution: Members ...", or the same with a Chinese colon. */
+const TERM = /^((?:Step \d+: )?[A-Z][^:,.]{1,64}): (.+)$|^((?:第.步，)?[^：，。]{1,40})：(.+)$/
+/** Both languages share the addresses, so they come from the order and not from the words. */
+const ROMAN = ['i', 'ii', 'iii', 'iv', 'v', 'vi', 'vii', 'viii', 'ix', 'x', 'xi', 'xii', 'xiii', 'xiv', 'xv']
 
 export function parseCharter(source: string): { articles: Article[] } {
   const articles: Article[] = []
   let blocks: Block[] = []
   let section = ''
+  let count = 0
 
   for (const line of source.split('\n')) {
     if (!line.trim()) continue
@@ -51,10 +54,11 @@ export function parseCharter(source: string): { articles: Article[] } {
       const [, marks, text] = heading as unknown as [string, string, string]
       blocks = []
       if (marks === '#') {
-        const numbered = /^(Article ([IVX]+)): (.+)$/.exec(text)
+        const numbered = /^(Article [IVX]+|第.+?条)(?:: |：)(.+)$/.exec(text)
+        if (numbered) count++
         articles.push(numbered
-          ? { id: `article-${numbered[2]!.toLowerCase()}`, label: numbered[1], title: numbered[3]!, blocks, sections: [] }
-          : { id: text.toLowerCase(), title: text, blocks, sections: [] })
+          ? { id: `article-${ROMAN[count - 1]}`, label: numbered[1], title: numbered[2]!, blocks, sections: [] }
+          : { id: 'preamble', title: text, blocks, sections: [] })
       }
       else {
         const [, number, title] = /^(\S+) (.+)$/.exec(text) as unknown as [string, string, string]
@@ -74,7 +78,7 @@ export function parseCharter(source: string): { articles: Article[] } {
     const [, indent, mark, text] = bullet as unknown as [string, string, string, string]
     const ordered = mark !== '*'
     const term = TERM.exec(text)
-    const item: Item = term ? { term: term[1], text: term[2]!, items: [], ordered: false } : { text, items: [], ordered: false }
+    const item: Item = term ? { term: term[1] ?? term[3], text: (term[2] ?? term[4])!, items: [], ordered: false } : { text, items: [], ordered: false }
 
     let list = blocks.at(-1)
     if (list?.type !== 'list') blocks.push(list = { type: 'list', ordered, items: [] })

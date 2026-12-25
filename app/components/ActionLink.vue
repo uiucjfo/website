@@ -1,14 +1,17 @@
 <script setup lang="ts">
-withDefaults(defineProps<{
-  /** A page of this site, or an address outside of it. */
+const props = withDefaults(defineProps<{
+  /** A page of this site, such as /shows, or an address outside of it. */
   to: string
   /** The one thing we want somebody to do. Use it once per screen. */
   main?: boolean
 }>(), { main: false })
+
+const localePath = useLocalePath()
+const target = computed(() => (props.to.startsWith('/') ? localePath(props.to) : props.to))
 </script>
 
 <template>
-  <NuxtLink :to="to" :external="/^(mailto|https?):/.test(to)" class="action" :class="{ main }">
+  <NuxtLink :to="target" :external="/^(mailto|https?):/.test(to)" class="action" :class="{ main }">
     <slot />
   </NuxtLink>
 </template>

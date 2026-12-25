@@ -1,4 +1,5 @@
 import manifest from '~/data/media.json'
+import type { Text } from '~/utils/language'
 
 /** One photograph, prepared by scripts/media.mjs. */
 export interface Media {
@@ -10,7 +11,7 @@ export interface Media {
   focus: number[]
   /** Average color, shown while the photograph loads. */
   color: string
-  alt: string
+  alt: Text
   /** Has a depth map and can be shown as a 3D scene. */
   depth?: boolean
 }

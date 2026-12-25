@@ -69,17 +69,16 @@ export function poseAt(cue: Cue, progress: number, pointer: { x: number, y: numb
   return { x: mix('x') + pointer.x * POINTER.x, y: mix('y') + pointer.y * POINTER.y, z: mix('z') }
 }
 
-/** A little of the photograph stays outside of the window, so that the camera has room to move. */
-const MARGIN = 0.07
+/** A little of the photograph stays outside of the window, so that the camera has room to move. See `.full-photo` in main.css. */
+const ROOM = 0.93
 
 /**
- * The part of a photograph that fills a window, as fractions of its width and height.
- * `photo` and `view` are width divided by height, `focus` is the point that has to stay visible.
+ * The part of a photograph that fills a window, as fractions of its width and height. `photo` and `view` are width
+ * divided by height, `focus` works like object-position. The same as `object-fit: cover` in a slightly larger box.
  */
 export function coverFit(photo: number, view: number, focus: [number, number]) {
-  const room = 1 - MARGIN
-  const scale: [number, number] = view > photo ? [room, room * photo / view] : [room * view / photo, room]
-  const center = (axis: 0 | 1) => Math.min(Math.max(focus[axis], scale[axis] / 2), 1 - scale[axis] / 2)
-  const offset: [number, number] = [center(0), center(1)]
+  const cover: [number, number] = view > photo ? [1, photo / view] : [view / photo, 1]
+  const scale: [number, number] = [cover[0] * ROOM, cover[1] * ROOM]
+  const offset: [number, number] = [cover[0] / 2 + focus[0] * (1 - cover[0]), cover[1] / 2 + focus[1] * (1 - cover[1])]
   return { scale, offset }
 }

@@ -5,7 +5,7 @@ import { join } from 'node:path'
 const base = process.env.NUXT_APP_BASE_URL || '/'
 
 export default defineNuxtConfig({
-  modules: ['@nuxt/ui', '@nuxtjs/seo'],
+  modules: ['@nuxt/ui', '@nuxtjs/i18n', '@nuxtjs/seo'],
   css: ['~/assets/css/main.css'],
   compatibilityDate: '2026-12-24',
   devtools: { enabled: false },
@@ -13,7 +13,6 @@ export default defineNuxtConfig({
 
   app: {
     head: {
-      htmlAttrs: { lang: 'en' },
       viewport: 'width=device-width, initial-scale=1, viewport-fit=cover',
       meta: [
         { name: 'theme-color', content: '#070708' },
@@ -31,9 +30,20 @@ export default defineNuxtConfig({
   site: {
     url: 'https://jfouiuc.org',
     name: 'Jasmine Field Orchestra',
-    description: 'The Jasmine Field Orchestra (JFO) is a student-led music community at the University of Illinois Urbana-Champaign: symphonic music, a modern Chinese orchestra, a choir and live bands.',
-    defaultLocale: 'en',
     trailingSlash: false,
+  },
+
+  // English is the default and has the short addresses, Chinese lives below /zh. Nobody is sent to another language
+  // automatically, a visitor chooses it in the header and stays there.
+  i18n: {
+    baseUrl: 'https://jfouiuc.org',
+    strategy: 'prefix_except_default',
+    defaultLocale: 'en',
+    detectBrowserLanguage: false,
+    locales: [
+      { code: 'en', language: 'en-US', name: 'English', file: 'en.ts' },
+      { code: 'zh', language: 'zh-Hans', name: '中文', file: 'zh.ts' },
+    ],
   },
 
   // Fonts are served from this site, and the page is always dark, like a stage.

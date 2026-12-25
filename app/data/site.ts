@@ -1,13 +1,14 @@
+import type { Language, Text } from '~/utils/language'
+
 export const site = {
+  /** The same in both languages, until JFO decides on a Chinese name. */
   name: 'Jasmine Field Orchestra',
-  short: 'JFO',
-  tagline: 'Harmonizing cultures, uniting passions',
+  tagline: { en: 'Harmonizing cultures, uniting passions', zh: '文化和鸣，热爱同声' },
   /** Intentionally .com, the mail of JFO lives there. */
   email: 'hello@jfouiuc.com',
+  /** Upcoming events and tickets. This site only shows what has already been played. */
+  events: 'https://oes.events/jfouiuc',
   founded: 2012,
-  university: 'University of Illinois Urbana-Champaign',
-  /** Student organizations are independent of the university and must not suggest otherwise. */
-  status: 'JFO is a Registered Student Organization at the University of Illinois Urbana-Champaign. It is not a unit of the university.',
 }
 
 export const profiles = [
@@ -23,9 +24,19 @@ export const profiles = [
  */
 export const signUpForm: string | null = null
 
-export function joinLink(division?: string) {
+const letter = {
+  en: {
+    subject: (division?: string) => (division ? `Joining the JFO ${division}` : 'Joining JFO'),
+    body: 'Hi JFO,\n\nI would like to join.\n\nWhat I play or sing:\nFor how long:\nWhat I study:\n',
+  },
+  zh: {
+    subject: (division?: string) => (division ? `加入 JFO ${division}` : '加入 JFO'),
+    body: 'JFO 你好：\n\n我想加入你们。\n\n我演奏的乐器或声部：\n学了多久：\n我的专业：\n',
+  },
+}
+
+export function joinLink(language: Language, division?: Text) {
   if (signUpForm) return signUpForm
-  const subject = division ? `Joining the JFO ${division}` : 'Joining JFO'
-  const body = 'Hi JFO,\n\nI would like to join.\n\nWhat I play or sing:\nFor how long:\nWhat I study:\n'
-  return `mailto:${site.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`
+  const { subject, body } = letter[language]
+  return `mailto:${site.email}?subject=${encodeURIComponent(subject(division?.[language]))}&body=${encodeURIComponent(body)}`
 }

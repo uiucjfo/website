@@ -1,0 +1,14 @@
+{
+  "name": "Jasmine Field Orchestra",
+  "short_name": "JFO",
+  "description": "Student music at the University of Illinois Urbana-Champaign",
+  "start_url": "./",
+  "display": "browser",
+  "background_color": "#070708",
+  "theme_color": "#070708",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icon-maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

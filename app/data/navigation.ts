@@ -1,24 +1,9 @@
 import { divisions } from '~/data/divisions'
 
-/** The pages in the header, in this order. */
-export const mainPages = [
-  { label: 'Divisions', to: '/divisions' },
-  { label: 'Shows', to: '/shows' },
-  { label: 'About', to: '/about' },
-] as const
+/** The pages in the header, in this order. Their names are in i18n/locales. */
+export const mainPages = ['divisions', 'shows', 'about'] as const
 
-export const joinPage = { label: 'Join JFO', to: '/membership' } as const
+/** The rest of the pages. */
+export const morePages = ['shows', 'about', 'membership', 'charter'] as const
 
-/** Everything, for the footer. */
-export const allPages = [
-  { title: 'Divisions', links: divisions.map(({ name, slug }) => ({ label: name, to: `/divisions/${slug}` })) },
-  {
-    title: 'JFO',
-    links: [
-      { label: 'Shows', to: '/shows' },
-      { label: 'About', to: '/about' },
-      { label: 'Membership', to: '/membership' },
-      { label: 'Charter', to: '/charter' },
-    ],
-  },
-]
+export const divisionLinks = divisions.map(({ slug, name }) => ({ to: `/divisions/${slug}`, name }))

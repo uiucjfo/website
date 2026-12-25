@@ -13,6 +13,7 @@ const props = withDefaults(defineProps<{
 }>(), { sizes: '100vw' })
 
 const base = useRuntimeConfig().app.baseURL
+const text = useText()
 const picture = computed(() => photo(props.id))
 const srcset = (type: string) => picture.value.widths.map(width => `${base}media/photos/${props.id}-${width}.${type} ${width}w`).join(', ')
 const fallback = computed(() => {
@@ -29,7 +30,7 @@ const fallback = computed(() => {
       :src="fallback"
       :width="picture.width"
       :height="picture.height"
-      :alt="decorative ? '' : picture.alt"
+      :alt="decorative ? '' : text(picture.alt)"
       :loading="priority ? 'eager' : 'lazy'"
       :fetchpriority="priority ? 'high' : undefined"
       decoding="async"

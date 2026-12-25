@@ -1,10 +1,11 @@
 <script setup lang="ts">
-import { divisions } from '~/data/divisions'
-import { joinPage, mainPages } from '~/data/navigation'
+import { divisionLinks, mainPages } from '~/data/navigation'
 import { profiles, site } from '~/data/site'
 
 const route = useRoute()
-const here = (to: string) => (route.path === to || route.path.startsWith(`${to}/`) ? 'page' : undefined)
+const text = useText()
+const localePath = useLocalePath()
+const here = (to: string) => (route.path === localePath(to) || route.path.startsWith(`${localePath(to)}/`) ? 'page' : undefined)
 
 const menu = useTemplateRef('menu')
 const open = ref(false)
@@ -15,39 +16,56 @@ function show() {
 // Closing gives the focus back to the button, the browser does that for dialogs.
 const hide = () => menu.value?.close()
 watch(() => route.fullPath, hide)
+
+// On the way down the header leaves the stage to the photographs. On the way up it comes back.
+const away = ref(false)
+const scrolled = ref(false)
+onMounted(() => {
+  let before = scrollY
+  const follow = () => {
+    const now = Math.max(0, scrollY)
+    scrolled.value = now > 40
+    if (Math.abs(now - before) < 6) return
+    away.value = now > before && now > 120
+    before = now
+  }
+  follow()
+  addEventListener('scroll', follow, { passive: true })
+  onBeforeUnmount(() => removeEventListener('scroll', follow))
+})
 </script>
 
 <template>
-  <header class="header">
-    <NuxtLink to="/" class="logo" aria-label="Jasmine Field Orchestra, home page"><SiteLogo /></NuxtLink>
+  <header class="header" :class="{ away, scrolled }">
+    <NuxtLink :to="localePath('/')" class="logo" :aria-label="$t('site.home')"><SiteLogo /></NuxtLink>
 
-    <nav class="wide" aria-label="Main">
-      <NuxtLink v-for="page in mainPages" :key="page.to" :to="page.to" :aria-current="here(page.to)">{{ page.label }}</NuxtLink>
-      <NuxtLink :to="joinPage.to" class="join" :aria-current="here(joinPage.to)">{{ joinPage.label }}</NuxtLink>
+    <nav class="wide" :aria-label="$t('site.main')">
+      <NuxtLink v-for="page in mainPages" :key="page" :to="localePath(`/${page}`)" class="page" :aria-current="here(`/${page}`)">{{ $t(`pages.${page}`) }}</NuxtLink>
+      <LanguageLink class="page" />
+      <NuxtLink :to="localePath('/membership')" class="join" :aria-current="here('/membership')">{{ $t('pages.join') }}</NuxtLink>
     </nav>
 
-    <button type="button" class="open" aria-haspopup="dialog" :aria-expanded="open" @click="show">Menu</button>
+    <button type="button" class="open" aria-haspopup="dialog" :aria-expanded="open" @click="show">{{ $t('site.menu') }}</button>
 
-    <dialog ref="menu" class="menu" aria-label="Menu" @close="open = false">
+    <dialog ref="menu" class="menu" :aria-label="$t('site.menu')" @close="open = false">
       <div class="top">
         <SiteLogo />
-        <button type="button" class="close" autofocus @click="hide">Close</button>
+        <button type="button" class="close" autofocus @click="hide">{{ $t('site.close') }}</button>
       </div>
-      <nav aria-label="Menu">
+      <nav :aria-label="$t('site.menu')">
         <ul class="large">
-          <li v-for="page in mainPages" :key="page.to"><NuxtLink :to="page.to" :aria-current="here(page.to)" @click="hide">{{ page.label }}</NuxtLink></li>
-          <li><NuxtLink :to="joinPage.to" class="flame" :aria-current="here(joinPage.to)" @click="hide">{{ joinPage.label }}</NuxtLink></li>
+          <li v-for="page in mainPages" :key="page"><NuxtLink :to="localePath(`/${page}`)" :aria-current="here(`/${page}`)" @click="hide">{{ $t(`pages.${page}`) }}</NuxtLink></li>
+          <li><NuxtLink :to="localePath('/membership')" class="flame" :aria-current="here('/membership')" @click="hide">{{ $t('pages.join') }}</NuxtLink></li>
         </ul>
         <ul class="small">
-          <li v-for="division in divisions" :key="division.slug">
-            <NuxtLink :to="`/divisions/${division.slug}`" @click="hide">{{ division.name }} <span lang="zh">{{ division.chinese }}</span></NuxtLink>
-          </li>
+          <li v-for="{ to, name } in divisionLinks" :key="to"><NuxtLink :to="localePath(to)" @click="hide">{{ text(name) }}</NuxtLink></li>
         </ul>
       </nav>
       <p class="reach">
+        <LanguageLink class="language" @click="hide" />
         <a :href="`mailto:${site.email}`">{{ site.email }}</a>
         <span class="profiles">
-          <a v-for="profile in profiles" :key="profile.name" :href="profile.href" :aria-label="`JFO on ${profile.name}`" rel="noopener"><UIcon :name="profile.icon" /></a>
+          <a v-for="profile in profiles" :key="profile.name" :href="profile.href" :aria-label="$t('site.profile', { name: profile.name })" rel="noopener"><UIcon :name="profile.icon" /></a>
         </span>
       </p>
     </dialog>
@@ -64,23 +82,25 @@ watch(() => route.fullPath, hide)
   justify-content: space-between;
   height: var(--header);
   padding-inline: var(--gutter);
-  pointer-events: none;
+  transition: transform 0.35s cubic-bezier(0.3, 0, 0.2, 1);
 }
+.away:not(:focus-within) { transform: translateY(-105%); }
+.scrolled { background: #070708eb; backdrop-filter: blur(12px); }
 /* The top of every page is a little darker, so that the header can be read over any photograph. */
-.header::before {
+.header:not(.scrolled)::before {
   content: '';
   position: absolute;
   inset: 0 0 -2.5rem;
   z-index: -1;
-  background: linear-gradient(#070708e0, #07070899 45%, #07070800);
+  background: linear-gradient(#070708d9, #07070880 45%, #07070800);
+  pointer-events: none;
 }
-.header > * { pointer-events: auto; }
 .logo img { width: auto; height: 2.9rem; }
 
 .wide { display: none; align-items: center; gap: 2.2rem; }
 .wide a { padding-block: 0.6rem; color: var(--color-lit); font-weight: 500; text-decoration: none; }
-.wide a:not(.join) { background: linear-gradient(currentColor, currentColor) 0 calc(100% - 0.45rem) / 0 1.5px no-repeat; transition: background-size 0.22s; }
-.wide a:not(.join):hover, .wide a:not(.join)[aria-current] { background-size: 100% 1.5px; }
+.wide .page { background: linear-gradient(currentColor, currentColor) 0 calc(100% - 0.45rem) / 0 1.5px no-repeat; transition: background-size 0.22s; }
+.wide .page:hover, .wide .page[aria-current] { background-size: 100% 1.5px; }
 .wide .join { padding: 0.62rem 1.15rem; background: var(--color-ember); color: #0c0302; font-weight: 600; transition: background-color 0.18s; }
 .wide .join:hover { background: var(--color-gold); }
 
@@ -108,14 +128,17 @@ watch(() => route.fullPath, hide)
 .flame { color: var(--color-ember); }
 .small { display: grid; gap: 0.1rem; margin-top: 1.6rem; font-size: 1.05rem; }
 .small a { display: inline-block; padding-block: 0.4rem; }
-.small span { margin-left: 0.4rem; color: var(--color-dim); font-family: var(--font-song); }
 .reach { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem 2rem; }
 .reach > a { padding-block: 0.5rem; }
+.language { font-weight: 600; text-decoration: underline !important; text-underline-offset: 0.3em; }
 .profiles { display: flex; gap: 0.35rem; margin-left: -0.6rem; }
 .profiles a { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; font-size: 1.35rem; }
 
 @keyframes up { from { opacity: 0; } }
-@media (prefers-reduced-motion: reduce) { .menu[open] { animation: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .menu[open] { animation: none; }
+  .header { transition: none; }
+}
 @media (min-width: 48rem) {
   .wide { display: flex; }
   .open { display: none; }

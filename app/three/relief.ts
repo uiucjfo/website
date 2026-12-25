@@ -83,9 +83,9 @@ void main() {
   }
 
   // Smoke drifts through the light that is already there, behind the people. The rim that the near layer keeps around
-  // people is background too. Without smoke it would show as an outline.
-  float covered = map(vUv, 3.0);
-  float back = uHaze * (1.0 - smoothstep(0.08, 0.3, uNear > 0.5 ? map(vUv, 1.0) : vDepth)) * (uNear > 0.5 ? 1.0 - covered : 1.0);
+  // people is background as well and gets the same smoke, or it would show as an outline.
+  float back = uHaze * (1.0 - smoothstep(0.08, 0.3, map(vUv, 1.0)));
+  if (uNear > 0.5) back *= 1.0 - map(vUv, 3.0);
   if (back > 0.0) {
     float drift = smoke(vUv * vec2(5.2, 3.4) + vec2(uTime * 0.045, -uTime * 0.02));
     color += texture2D(uFill, vUv, 5.0).rgb * (drift - 0.42) * back;

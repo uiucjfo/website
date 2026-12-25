@@ -1,21 +1,14 @@
 import type { Show } from '~/data/shows'
+import type { Language } from '~/utils/language'
 
-/** A show without a day counts until its month is over. */
-const lastDay = (show: Show) => (show.date.length === 7 ? `${show.date}-31` : show.date)
+/** The latest show first. */
+export const latestFirst = (shows: readonly Show[]) => [...shows].sort((a, b) => b.date.localeCompare(a.date))
 
-/** `today` is a date like 2026-12-25. A show is upcoming until its day has passed. */
-export function splitShows(shows: readonly Show[], today: string) {
-  const upcoming = shows.filter(show => lastDay(show) >= today).sort((a, b) => lastDay(a).localeCompare(lastDay(b)))
-  const past = shows.filter(show => lastDay(show) < today).sort((a, b) => lastDay(b).localeCompare(lastDay(a)))
-  return { upcoming, past }
-}
-
-const months = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']
-
-/** 2026-05-03 becomes May 3, 2026, and 2026-05 becomes May 2026. */
-export function formatShowDate(date: string) {
-  const [year, month, day] = date.split('-').map(Number)
-  return day ? `${months[month! - 1]} ${day}, ${year}` : `${months[month! - 1]} ${year}`
+/** 2026-05-03 becomes May 3, 2026 or 2026年5月3日. 2026-05 becomes May 2026 or 2026年5月. */
+export function formatDate(date: string, language: Language) {
+  const [year, month, day] = date.split('-').map(Number) as [number, number, number?]
+  return new Intl.DateTimeFormat(language === 'zh' ? 'zh-CN' : 'en-US', { year: 'numeric', month: 'long', day: day ? 'numeric' : undefined, timeZone: 'UTC' })
+    .format(Date.UTC(year, month - 1, day ?? 1))
 }
 
 /** Start of a show as search engines want it, with the offset of Illinois on that day. */
