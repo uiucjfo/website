@@ -219,7 +219,7 @@ h1 { max-width: 6em; font-size: min(22.8vw, 14svh); line-height: 0.96; }
 .pause:hover { text-decoration: underline; text-underline-offset: 0.3em; }
 
 .low { align-content: end; }
-.low::before { background: linear-gradient(to top, #000000eb var(--more), #000000b3 calc(var(--more) + 30svh), #00000000 calc(var(--more) + 66svh)); }
+.low::before { background: linear-gradient(to top, #000000eb var(--more), #000000b3 calc(var(--more) + 40svh), #00000000 calc(var(--more) + 78svh)); }
 .high::before { background: linear-gradient(#000000e0 var(--more), #000000d1 calc(var(--more) + 64svh), #00000000 calc(var(--more) + 100svh)); }
 .whole { white-space: nowrap; }
 .words { max-width: 39rem; }
@@ -250,6 +250,9 @@ h1 { max-width: 6em; font-size: min(22.8vw, 14svh); line-height: 0.96; }
   .right.low::before { background: radial-gradient(115% 125svh at 100% calc(var(--more) + 100svh), #000000e6, #000000bd 34%, #00000000 68%); }
   .high::before { background: radial-gradient(112% 134svh at 0% calc(var(--more) + 14svh), #000000e6, #000000c9 38%, #00000000 68%); }
 }
-/* In a low window, such as a phone on its side, the text covers most of the bright picture. */
-@media (max-height: 34rem) { .high::before { background: #000000bd; } }
+/* In a low window, such as a phone on its side, the text covers most of the picture. */
+@media (max-height: 34rem) {
+  .frame:not(.opening)::before { background: #000000a3; }
+  .opening::before { background: linear-gradient(#0000005c, #0000008f); }
+}
 </style>
