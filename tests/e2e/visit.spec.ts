@@ -120,6 +120,15 @@ test('the header steps aside on the way down and comes back on the way up', asyn
   await expect.poll(bottom).toBeGreaterThan(40)
 })
 
+for (const [path, line] of [['/', 'Made by FantasticTony with ❤️ for JFO'], ['/zh', 'FantasticTony 用 ❤️ 为 JFO 制作']] as const) {
+  test(`the footer of ${path} names the maker of the site`, async ({ page }) => {
+    await page.goto(path)
+    const footer = page.getByRole('contentinfo')
+    await expect(footer.getByText(line)).toBeVisible()
+    await expect(footer.getByRole('link', { name: 'FantasticTony' })).toHaveAttribute('href', 'https://ftan.dev')
+  })
+}
+
 test('upcoming events lead to the events page', async ({ page }) => {
   await page.goto('/shows')
   await expect(page.getByRole('link', { name: 'See upcoming events' })).toHaveAttribute('href', 'https://oes.events/jfouiuc')
