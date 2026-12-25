@@ -1,0 +1,152 @@
+@import 'tailwindcss';
+@import '@nuxt/ui';
+@import './song.css';
+
+/* ------------------------------------------------------------------ type
+   Noto Serif Display in its narrowest cut, and its Chinese sister Noto Serif SC. Both SIL Open Font License.
+   The files hold only the characters and weights this site uses, see scripts/fonts.mjs. */
+
+@font-face {
+  font-family: 'JFO Display';
+  src: url('~/assets/fonts/noto-serif-display.woff2') format('woff2-variations');
+  font-weight: 300 800;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'JFO Text';
+  src: url('~/assets/fonts/instrument-sans.woff2') format('woff2-variations');
+  font-weight: 400 700;
+  font-display: swap;
+}
+
+/* Arial in the measure of Instrument Sans, so that lines break in the same places before the font arrives. */
+@font-face {
+  font-family: 'JFO Text Fallback';
+  src: local('Arial');
+  size-adjust: 99%;
+  ascent-override: 98%;
+  descent-override: 25%;
+  line-gap-override: 0%;
+}
+
+@theme static {
+  /* Chinese texts use the font that the device brings along, a Chinese one weighs several megabytes. */
+  --font-sans: 'JFO Text', 'JFO Text Fallback', Arial, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', 'Noto Sans SC', sans-serif;
+  --font-display: 'JFO Display', 'JFO Song', 'Bodoni 72 Smallcaps', Didot, 'Times New Roman', serif;
+  --font-song: 'JFO Song', 'Songti SC', 'Noto Serif CJK SC', SimSun, serif;
+
+  --color-stage: #070708;
+  --color-pit: #121214;
+  --color-rail: #2b2b30;
+  --color-lit: #ffffff;
+  --color-dim: #b9b9c1;
+  --color-ember: #ff5a36;
+  --color-gold: #ffc21a;
+}
+
+/* ------------------------------------------------------------------ page */
+
+:root {
+  --gutter: max(clamp(1.15rem, 4.4vw, 4.5rem), env(safe-area-inset-left, 0px), env(safe-area-inset-right, 0px));
+  --header: 4.75rem;
+  /* Large type is set tight. Chinese characters fill their square and need more room between the lines. */
+  --tight: 0.94;
+  /* The flame of the logo */
+  --flame: linear-gradient(58deg, #e62129 8%, #f4791f 52%, #ffd21a 96%);
+
+  --ui-radius: 0;
+  --ui-bg: var(--color-stage);
+  --ui-bg-muted: var(--color-pit);
+  --ui-bg-elevated: var(--color-pit);
+  --ui-bg-accented: var(--color-rail);
+  --ui-bg-inverted: var(--color-lit);
+  --ui-text: var(--color-lit);
+  --ui-text-dimmed: var(--color-dim);
+  --ui-text-muted: var(--color-dim);
+  --ui-text-toned: var(--color-lit);
+  --ui-text-highlighted: var(--color-lit);
+  --ui-text-inverted: var(--color-stage);
+  --ui-border: var(--color-rail);
+  --ui-border-muted: var(--color-rail);
+  --ui-border-accented: #6d6d76;
+  --ui-border-inverted: var(--color-lit);
+  --ui-primary: var(--color-lit);
+}
+
+:root:lang(zh) { --tight: 1.14; }
+
+@layer base {
+  html {
+    background: var(--color-stage);
+    color: var(--color-lit);
+    font-family: var(--font-sans);
+    -webkit-text-size-adjust: 100%;
+    scroll-padding-top: 2rem;
+    scrollbar-color: #55555d var(--color-stage);
+  }
+
+  body {
+    font-size: 1.0625rem;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, h3 {
+    font-family: var(--font-display);
+    font-weight: 500;
+    line-height: var(--tight);
+    letter-spacing: -0.012em;
+    text-wrap: balance;
+  }
+  h1 { font-size: clamp(3.6rem, 9vw, 8.6rem); }
+  h2 { font-size: clamp(2.9rem, 6vw, 5.6rem); }
+  h2:lang(zh) { font-size: clamp(2.5rem, 5.2vw, 4.8rem); }
+  h3 { font-size: clamp(1.75rem, 2.5vw, 2.3rem); line-height: 1.1; }
+
+  p { text-wrap: pretty; }
+
+  /* Chinese characters are square and need air, not tight letters. */
+  :lang(zh) { line-break: strict; text-autospace: normal; }
+  body:lang(zh) { line-height: 1.75; }
+  :is(h1, h2, h3):lang(zh) { letter-spacing: 0; }
+  /* A large headline breaks at its comma and not inside of a word. */
+  :is(h1, h2):lang(zh) { word-break: keep-all; overflow-wrap: anywhere; }
+
+  ::selection { background: var(--color-ember); color: #000; }
+
+  :focus-visible { outline: 3px solid var(--color-gold); outline-offset: 4px; }
+  /* Places that only receive the focus after a jump, see app/plugins/focus.client.ts. */
+  [tabindex='-1']:focus-visible { outline: none; }
+}
+
+@layer components {
+  /* What comes after the opening of a page. It moves up in front of the photograph. */
+  .page-body { position: relative; z-index: 1; background: var(--color-stage); }
+  .band { padding: clamp(4.5rem, 9.5vw, 9rem) var(--gutter); }
+  .lead { font-size: clamp(1.2rem, 1.75vw, 1.6rem); line-height: 1.45; }
+
+  /* Photographs come up like stage light while they enter the window. */
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .lights-up { animation: lights-up linear both; animation-timeline: view(); animation-range: entry 0% entry 85%; }
+      @keyframes lights-up { from { filter: brightness(0.12); } }
+    }
+  }
+
+  /* A photograph that fills its box and stands exactly where the camera of the 3D scene sees it, see `coverFit`. */
+  .full-photo img {
+    position: absolute;
+    inset: calc((1 - 1 / 0.93) * 50%);
+    width: calc(100% / 0.93);
+    max-width: none;
+    height: calc(100% / 0.93);
+    object-fit: cover;
+  }
+}
+
+/* On paper: black on white, and only the text. */
+@media print {
+  html, body { background: #fff !important; color: #000 !important; font-size: 10.5pt; }
+  body > * > header, .header, .footer, .skip { display: none !important; }
+}

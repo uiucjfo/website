@@ -2,71 +2,59 @@
 
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
-## Project Overview
+## What this is
 
-Static HTML website for the **Jasmine Field Orchestra (JFO)** at UIUC. Hosted on GitHub Pages at `jfouiuc.org`. No build system, no JS framework -- just plain HTML with Tailwind CSS.
+The website of the **Jasmine Field Orchestra (JFO)**, a student organization at UIUC. Static, bilingual, on GitHub Pages at `jfouiuc.org`.
+Nuxt 5 (alpha) with Nuxt UI, Nuxt SEO and Nuxt I18n, Tailwind CSS 4, three.js. README.md explains how to change content.
 
-## Pages
-
-- `index.html` -- Home page with video hero, about section, music divisions, join CTA
-- `about.html` -- Story, core values, organizational structure, music divisions detail
-- `charter.html` -- Governance charter document with table of contents, formula boxes, HIAL tier table
-
-## Tailwind CSS v4 Build Process
-
-The site uses **self-hosted Tailwind CSS v4** (not CDN). When HTML classes change, rebuild:
+## Commands
 
 ```bash
-npm init -y
-npm install -D tailwindcss @tailwindcss/cli
-npx @tailwindcss/cli -i assets/css/input.css -o assets/css/tailwind.css --minify
+pnpm dev            # development server
+pnpm build          # nuxt generate, writes .output/public
+pnpm preview        # serves .output/public like GitHub Pages, port 4173
+pnpm test           # content and logic (Vitest); one file: pnpm test tests/charter.test.ts
+pnpm test:e2e       # browser tests against the built site; one test: pnpm test:e2e -g "film"
+pnpm typecheck
 ```
 
-The input file (`assets/css/input.css`) must contain:
-```css
-@import "tailwindcss" source("../../");
-```
+`pnpm test:e2e` tests what was built last, so run `pnpm build` first. Versions are pinned exactly, Nuxt 5 is still an alpha.
 
-The `source("../../")` tells Tailwind to scan from project root for class usage across all HTML files.
+## How it is built
 
-After building, clean up build artifacts: `rm -rf node_modules package.json package-lock.json assets/css/input.css`
+- `app/data/` holds the content as typed files, `i18n/locales/` the texts of the pages. **Every text exists in English and Chinese.** In data files as
+  `{ en, zh }` (`Text`), read with `useText()`. Internal links go through `usePath()`, so that visitors stay in their language.
+- `app/pages/` with one file per page. `usePage()` sets title, description, share picture and breadcrumbs.
+- `app/components/home/HomeStage.vue` is the way from the seats to the stage: `.cue` articles with sticky text, one canvas behind them. The
+  scenes and camera moves are in `app/data/journey.ts`, the timing of light and camera in `app/utils/journey.ts`.
+- `app/three/` is only loaded in the browser, after the page, and only with WebGL: `relief.ts` (one photograph with depth), `stage.ts` (light, dust, grain),
+  `player.ts` (scroll and pointer), `posters.ts` (posters that are torn off), `loop.ts` (draws only while visible).
+- `PhotoStage.vue` opens the inner pages with one such scene.
+- Heights: pictures use `lvh` and texts `svh`, so that nothing stays empty or hidden when the address bar of a phone moves.
+- `app/plugins/focus.client.ts` moves the keyboard focus along when a link leads somewhere.
+- Generated and committed: `app/data/media.json`, `public/media/`, `app/assets/fonts/song-*.woff2`, `app/assets/css/song.css`. Change them with the
+  scripts, not by hand.
 
-Only `assets/css/tailwind.css` should be committed.
+## Rules
 
-## Design System
+- **Works without 3D.** The photographs and texts of the page are always there. Without WebGL, with reduced motion and without JavaScript nothing may be
+  missing. The e2e tests check that.
+- **One photograph per scene.** Never put people from different photographs or events together, never alter faces or bodies.
+- **No names of members** in texts and picture descriptions. Exceptions: the author of the charter, the maker of the site in
+  the footer, composers and journalists.
+- **No payments on this site.** The sentence is: "Once you join, watch your email for a message about membership payment."
+- **Upcoming events** are announced at `https://oes.events/jfouiuc`. `app/data/shows.ts` lists only shows that were played.
+- JFO is a Registered Student Organization and not part of the university: no Block I, no wording or structured data that suggests otherwise.
+- The mail address is `hello@jfouiuc.com`, intentionally `.com`.
+- The English charter counts. `charter.zh.md` is a translation and the page says so. Do not reword either without being asked.
+- JFO has no Chinese name. Chinese texts say "JFO", with "Jasmine Field Orchestra" where it introduces itself.
 
-- **Theme**: Dark (`bg-gray-900` body, `bg-gray-800` alternating sections, `bg-black` footer)
-- **Accent**: Pink -- `text-pink-400` (headings/links), `bg-pink-500` (buttons), `bg-pink-600` (hover)
-- **Fonts**: Google Fonts -- `Lato` weight 700 (headings), `Open Sans` weights 400/500 (body)
-- **Cards**: `bg-gray-800 p-6 rounded-lg` with `hover:scale-105 hover:bg-gray-700`
-- **Buttons**: `bg-pink-500 hover:bg-pink-600 text-white font-bold py-3 px-8 rounded-full`
-- **Nav breakpoint**: `xl` (not `lg`)
-- **Mobile menu**: `bg-gray-800`
-- **Active nav link**: `text-pink-400`
-- **Header**: Fixed, transparent by default; `.header-scrolled` adds rgba(17,24,39,0.8) + backdrop-blur via JS scroll listener
-- **Content max-width**: `max-w-4xl` for charter, `max-w-3xl` for about/index paragraphs
+## Look
 
-### Charter-specific CSS classes (defined in `<style>` block)
-
-- `.charter-list` -- list items with pink markers
-- `.formula-box` -- pink left border, pink-tinted background (for financial formulas)
-- `.example-box` -- gray left border, gray-tinted background (for example calculations)
-- `.toc-link` -- hover transitions to pink
-
-## SEO Conventions
-
-Each page includes:
-- `<title>`, `<meta description>`, `<meta keywords>`, `<meta robots>`
-- Canonical URL (`<link rel="canonical">`)
-- Open Graph tags (`property="og:*"`)
-- Twitter Card tags (`name="twitter:*"` -- use `name`, not `property`)
-- JSON-LD structured data (`<script type="application/ld+json">`)
-- Skip-to-content accessibility link
-
-## Key Details
-
-- **Domain**: `jfouiuc.org` (CNAME file)
-- **Email**: `hello@jfouiuc.com` (intentionally `.com`, not `.org`)
-- **Copyright year**: 2026
-- **Music divisions**: Symphony, Modern Chinese Orchestra (not "Chinese Folk Music"), Choir, Live Band
-- `sitemap.xml` and `robots.txt` are in the project root
+- A dark hall in which JFO's own photographs are the light. No decoration that is not a photograph, a poster or type.
+- Tokens in `app/assets/css/main.css`: `--color-stage` (black), `--color-pit`, `--color-rail` (lines), `--color-lit` (white), `--color-dim` (grey text),
+  `--color-ember` (orange, for the one main button of a screen), `--color-gold` (focus ring, hover).
+- Type: Noto Serif Display, very narrow, for headlines. Noto Serif SC for Chinese headlines, cut down to the characters in use. Instrument Sans for text. Chinese text
+  uses the font of the device.
+- Chinese names of divisions stand upright (`DivisionTitle.vue`). Chinese headlines break at punctuation.
+- White text on photographs needs a shade behind it. The accessibility test cannot see that, look at it.

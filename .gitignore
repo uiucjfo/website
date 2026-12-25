@@ -1,0 +1,13 @@
+node_modules
+.nuxt
+.output
+.data
+dist
+test-results
+playwright-report
+*.log
+.DS_Store
+.env
+.env.*
+/originals
+__pycache__
