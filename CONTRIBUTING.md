@@ -27,7 +27,7 @@ pnpm typecheck
 - `app/pages/` with one file per page. `usePage()` sets title, description, share picture and breadcrumbs.
 - `app/components/home/HomeStage.vue` is the way from the seats to the stage: `.cue` articles with sticky text, one canvas behind them. The
   scenes and camera moves are in `app/data/journey.ts`, the timing of light and camera in `app/utils/journey.ts`.
-- `app/three/` is only loaded in the browser, after the page, and only with WebGL: `relief.ts` (one photograph with depth), `stage.ts` (light, dust, grain),
+- `app/three/` is only loaded in the browser, after the page, and only with a graphics card (`hasWebGL()`): `relief.ts` (one photograph with depth), `stage.ts` (light, dust, grain),
   `player.ts` (scroll and pointer), `posters.ts` (posters that are torn off), `loop.ts` (draws only while visible).
 - `PhotoStage.vue` opens the inner pages with one such scene.
 - Heights: pictures use `lvh` and texts `svh`, so that nothing stays empty or hidden when the address bar of a phone moves.
@@ -39,8 +39,8 @@ pnpm typecheck
 
 ## Rules
 
-- **Works without 3D.** The photographs and texts of the page are always there. Without WebGL, with reduced motion and without JavaScript nothing may be
-  missing. The e2e tests check that.
+- **Works without 3D.** The photographs and texts of the page are always there. Without a graphics card, with reduced motion and without JavaScript
+  nothing may be missing. The e2e tests check that.
 - **One photograph per scene.** Never put people from different photographs or events together, never alter faces or bodies.
 - **No names of members** in texts and picture descriptions. Exceptions: the author of the charter, the maker of the site in
   the footer, composers and journalists.

@@ -15,12 +15,21 @@ export function useStill() {
   return still
 }
 
-/** Whether the browser can draw 3D. Asked before the code for it is loaded. */
+/** Programs that take the place of a graphics card: in Chrome, on Linux and on Windows. */
+const substitutes = /swiftshader|llvmpipe|softpipe|basic render/i
+
+/**
+ * Whether the browser can draw 3D with a graphics card. Without one the processor has to do it, and the page stands still
+ * for seconds, so the photographs are better. Asked before the code for 3D is loaded.
+ */
 export function hasWebGL() {
   try {
     const context = document.createElement('canvas').getContext('webgl2')
-    context?.getExtension('WEBGL_lose_context')?.loseContext()
-    return !!context
+    if (!context) return false
+    const names = context.getExtension('WEBGL_debug_renderer_info')
+    const card = String(context.getParameter(names ? names.UNMASKED_RENDERER_WEBGL : context.RENDERER))
+    context.getExtension('WEBGL_lose_context')?.loseContext()
+    return !substitutes.test(card)
   }
   catch {
     return false

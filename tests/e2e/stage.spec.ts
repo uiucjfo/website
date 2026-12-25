@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test'
-import { watch } from './site'
+import { pretendGraphicsCard, watch } from './site'
 
 const scroll = (page: import('@playwright/test').Page, cue: number) => page.evaluate((i) => {
   const article = document.querySelectorAll<HTMLElement>('.cue')[i]!
@@ -8,6 +8,7 @@ const scroll = (page: import('@playwright/test').Page, cue: number) => page.eval
 
 test('the camera takes over and shows the scenes', async ({ page }) => {
   const problems = watch(page)
+  await pretendGraphicsCard(page)
   await page.goto('/')
   await expect(page.locator('.journey')).toHaveClass(/live/, { timeout: 20_000 })
   await scroll(page, 2)
@@ -48,6 +49,24 @@ test('without WebGL the photographs stay', async ({ page }) => {
   await expect(page.locator('.journey')).not.toHaveClass(/live/)
 })
 
+test('without a graphics card the photographs stay and the page answers at once', async ({ page }) => {
+  await page.goto('/')
+  await page.waitForTimeout(4000)
+  await expect(page.locator('.journey')).not.toHaveClass(/live/)
+  // Drawn by the processor, every picture of the 3D scenes would block the page for a second or two.
+  const slowest = await page.evaluate(async () => {
+    let slowest = 0
+    for (let i = 1; i <= 20; i++) {
+      const before = performance.now()
+      scrollTo(0, i * 200)
+      await new Promise(requestAnimationFrame)
+      slowest = Math.max(slowest, performance.now() - before)
+    }
+    return slowest
+  })
+  expect(slowest).toBeLessThan(400)
+})
+
 test.describe('without JavaScript', () => {
   test.use({ javaScriptEnabled: false })
 
@@ -62,6 +81,7 @@ test.describe('without JavaScript', () => {
 
 for (const path of ['/', '/divisions/choir', '/shows']) {
   test(`${path} stays still while it loads and when the camera takes over`, async ({ page }) => {
+    await pretendGraphicsCard(page)
     await page.addInitScript(() => {
       const moved = window as unknown as { moved: number }
       moved.moved = 0

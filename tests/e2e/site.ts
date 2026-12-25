@@ -16,5 +16,14 @@ export function watch(page: Page) {
   return problems
 }
 
+/** The computers that run these tests have no graphics card. This makes the site draw its 3D scenes all the same. */
+export const pretendGraphicsCard = (page: Page) => page.addInitScript(() => {
+  const real = WebGL2RenderingContext.prototype.getParameter
+  WebGL2RenderingContext.prototype.getParameter = function (name: number) {
+    // UNMASKED_RENDERER_WEBGL, the name of the graphics card
+    return name === 0x9246 ? 'A graphics card' : real.call(this, name)
+  }
+})
+
 /** How far the page is wider than the window. */
 export const overflow = (page: Page) => page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)
