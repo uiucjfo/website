@@ -188,20 +188,26 @@ export async function hangPosters({ element, canvas, images, steps, onReady, onL
   }
   canvas.addEventListener('webglcontextlost', lost)
 
-  await Promise.all(images.map(async (image, i) => {
-    image.loading = 'eager'
-    await image.decode()
-    const texture = new Texture(await load(image.currentSrc))
-    texture.colorSpace = NoColorSpace
-    texture.minFilter = LinearMipmapLinearFilter
-    texture.magFilter = LinearFilter
-    texture.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy())
-    texture.needsUpdate = true
-    if (stopped) return texture.dispose()
-    renderer.initTexture(texture)
-    posters[i]!.texture = texture
-    posters[i]!.uniforms.uPoster!.value = texture
-  }))
+  try {
+    await Promise.all(images.map(async (image, i) => {
+      image.loading = 'eager'
+      await image.decode()
+      const texture = new Texture(await load(image.currentSrc))
+      texture.colorSpace = NoColorSpace
+      texture.minFilter = LinearMipmapLinearFilter
+      texture.magFilter = LinearFilter
+      texture.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy())
+      texture.needsUpdate = true
+      if (stopped) return texture.dispose()
+      renderer.initTexture(texture)
+      posters[i]!.texture = texture
+      posters[i]!.uniforms.uPoster!.value = texture
+    }))
+  }
+  catch (error) {
+    stop()
+    throw error
+  }
   if (!stopped) onReady()
   return stop
 }

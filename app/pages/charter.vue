@@ -105,6 +105,8 @@ article, section { scroll-margin-top: 4.6rem; }
   h1 { font-size: 30pt; }
   h2 { font-size: 20pt; }
   h2, h3, h4 { break-after: avoid; }
+  header { margin-bottom: 9mm; }
   header p, .number, .label { color: #444; }
+  header .note { padding: 0; background: none; color: #000; font-weight: 600; }
 }
 </style>

@@ -107,7 +107,8 @@ const acts = divisions.map((division, i) => ({ division, wide: division.wide as 
           <div class="actions">
             <ActionLink to="/membership" main>{{ $t('pages.join') }}</ActionLink>
             <ActionLink to="#shows">{{ $t('home.toShows') }}</ActionLink>
-            <button v-if="mounted" type="button" class="pause" @click="film?.toggle()">
+            <!-- Takes its place from the start, so that nothing moves when it can be used. -->
+            <button type="button" class="pause" :class="{ waiting: !mounted }" @click="film?.toggle()">
               <UIcon :name="filmPlays ? 'i-lucide-pause' : 'i-lucide-play'" aria-hidden="true" />{{ filmPlays ? $t('home.pause') : $t('home.play') }}
             </button>
           </div>
@@ -170,6 +171,8 @@ const acts = divisions.map((division, i) => ({ division, wide: division.wide as 
 .film { opacity: var(--film, 1); }
 
 .cue { position: relative; }
+/* Without motion the film scrolls away at once, so its scene is as high as the film. */
+@media (prefers-reduced-motion: reduce), (scripting: none) { .cue:first-of-type { min-height: 100svh !important; } }
 .scene { position: sticky; top: 0; display: block; height: 100svh; margin-bottom: -100svh; overflow: clip; }
 .live .ready .scene { visibility: hidden; }
 
@@ -183,9 +186,13 @@ const acts = divisions.map((division, i) => ({ division, wide: division.wide as 
   padding: calc(var(--header) + 1.5svh) var(--gutter) max(2.25rem, 4.5svh);
   opacity: var(--light, 1);
 }
-/* The shade behind the text. It goes on above and below the window, so that no edge shows when the text comes or goes. */
-.frame { --more: 0svh; }
-.live .frame { --more: 70svh; }
+/*
+ * The shade behind the text. It goes on above and below the window, so that no edge shows when the text comes or goes.
+ * Without the camera it must not reach the photographs before and after, so each scene cuts it off. It always has the
+ * same size, because browsers count anything that grows as a jump of the page.
+ */
+.frame { --more: 70svh; }
+.journey:not(.live) .cue { overflow: clip; }
 .frame::before { content: ''; position: absolute; inset: calc(var(--more) * -1) 0; z-index: -1; pointer-events: none; }
 
 .opening { align-content: space-between; }
@@ -196,6 +203,7 @@ h1 { max-width: 6em; font-size: min(22.8vw, 14svh); line-height: 0.96; }
 .lead { max-width: 33rem; font-size: clamp(1.06rem, 1.35vw, 1.25rem); line-height: 1.45; }
 .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.8rem; }
 .pause { display: inline-flex; align-items: center; gap: 0.5rem; min-height: 3.25rem; padding-inline: 0.7rem; font-weight: 500; cursor: pointer; }
+.waiting { visibility: hidden; }
 .pause:hover { text-decoration: underline; text-underline-offset: 0.3em; }
 
 .low { align-content: end; }

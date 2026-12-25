@@ -59,3 +59,20 @@ test.describe('without JavaScript', () => {
     await expect(page.getByText('Who can join?')).toBeVisible()
   })
 })
+
+for (const path of ['/', '/divisions/choir', '/shows']) {
+  test(`${path} stays still while it loads and when the camera takes over`, async ({ page }) => {
+    await page.addInitScript(() => {
+      const moved = window as unknown as { moved: number }
+      moved.moved = 0
+      new PerformanceObserver((list) => {
+        for (const entry of list.getEntries() as (PerformanceEntry & { value: number, hadRecentInput: boolean })[]) if (!entry.hadRecentInput) moved.moved += entry.value
+      }).observe({ type: 'layout-shift', buffered: true })
+    })
+    await page.goto(path)
+    if (path !== '/shows') await expect(page.locator('.live').first()).toBeAttached({ timeout: 20_000 })
+    await page.waitForTimeout(1500)
+    // Search engines call everything below 0.1 good.
+    expect(await page.evaluate(() => (window as unknown as { moved: number }).moved)).toBeLessThan(0.05)
+  })
+}
