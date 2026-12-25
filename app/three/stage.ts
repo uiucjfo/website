@@ -90,8 +90,10 @@ export class Stage {
   private readonly dust: Points<BufferGeometry, ShaderMaterial>
   private readonly dustScene = new Scene()
   private readonly size = new Vector2(1, 1)
+  private pixels: number
 
   constructor(private readonly canvas: HTMLCanvasElement, private readonly options: StageOptions) {
+    this.pixels = options.pixels
     this.renderer = new WebGLRenderer({ canvas, alpha: true, premultipliedAlpha: true, antialias: false, depth: false, stencil: false, powerPreference: 'high-performance' })
     this.renderer.outputColorSpace = LinearSRGBColorSpace
     this.renderer.toneMapping = NoToneMapping
@@ -160,10 +162,16 @@ export class Stage {
   resize() {
     const { clientWidth, clientHeight } = this.canvas
     const wanted = Math.min(window.devicePixelRatio || 1, 2)
-    const ratio = Math.min(wanted, Math.sqrt(this.options.pixels / Math.max(1, clientWidth * clientHeight)))
+    const ratio = Math.min(wanted, Math.sqrt(this.pixels / Math.max(1, clientWidth * clientHeight)))
     this.size.set(Math.max(1, Math.round(clientWidth * ratio)), Math.max(1, Math.round(clientHeight * ratio)))
     this.renderer.setSize(this.size.x, this.size.y, false)
     for (const target of this.targets) target.setSize(this.size.x, this.size.y)
+  }
+
+  /** Draws fewer pixels from now on. */
+  lighten() {
+    this.pixels *= 0.6
+    this.resize()
   }
 
   /** Draws up to two scenes. Scenes that are not there yet stay transparent, and the page shows its own picture. */

@@ -153,7 +153,8 @@ h3 a:hover { text-decoration: underline; text-decoration-thickness: 2px; text-un
   .show:not(:first-child) { --on: 0; }
   .facts { opacity: var(--on, 1); transform: translateY(calc((1 - var(--on, 1)) * 1.2rem)); }
   .poster { display: grid; grid-row: 1; grid-template: minmax(0, 1fr) / minmax(0, 1fr); place-items: center; height: 100%; min-height: 0; }
-  .poster :deep(img) { max-height: 100%; opacity: var(--on, 1); }
+  /* The <source> elements beside it would take the first rows. */
+  .poster :deep(img) { grid-area: 1 / 1; max-height: 100%; opacity: var(--on, 1); }
   .poster:not(.blank) { overflow: visible; }
   .blank { width: auto; height: min(100%, 74svh); justify-self: center; align-self: center; }
   .live .poster :deep(img), .live canvas { visibility: visible; opacity: 1; }

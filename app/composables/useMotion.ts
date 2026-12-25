@@ -1,9 +1,13 @@
-/** Whether the visitor asked the system for less motion. False on the server, and correct before the first effect runs. */
+/**
+ * Whether the visitor asked the system for less motion, or the browser to save data. Then there is no film and no 3D.
+ * False on the server, and correct before the first effect runs.
+ */
 export function useStill() {
   const still = ref(false)
   onMounted(() => {
     const query = matchMedia('(prefers-reduced-motion: reduce)')
-    const read = () => { still.value = query.matches }
+    const frugal = !!(navigator as { connection?: { saveData?: boolean } }).connection?.saveData
+    const read = () => { still.value = query.matches || frugal }
     read()
     query.addEventListener('change', read)
     onBeforeUnmount(() => query.removeEventListener('change', read))

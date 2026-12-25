@@ -42,6 +42,7 @@ export function play(options: PlayerOptions) {
   }
 
   const start = performance.now()
+  let slow = 0, lighter = 0
   const rest = loop(element, {
     measure() {
       top = element.getBoundingClientRect().top + scrollY
@@ -50,6 +51,15 @@ export function play(options: PlayerOptions) {
       if (Number.isNaN(position)) position = scrollY - top
     },
     draw(now, step) {
+      // A computer that cannot keep up gets a picture with fewer pixels. 30 frames per second are fine, phones that save
+      // power draw no more than that.
+      slow += ((step > 0.042 ? 1 : 0) - slow) * 0.03
+      if (slow > 0.6 && lighter < 3) {
+        slow = 0
+        lighter++
+        stage.lighten()
+      }
+
       // The camera is heavy and follows the page softly. After a jump it is simply there.
       const target = scrollY - top
       position = Math.abs(target - position) > innerHeight * 1.5 ? target : position + (target - position) * (1 - Math.exp(-step * 8))

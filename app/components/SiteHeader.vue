@@ -128,7 +128,7 @@ onMounted(() => {
 .menu a { color: inherit; text-decoration: none; }
 .large { font-family: var(--font-display); font-weight: 500; font-size: clamp(3.4rem, min(17vw, 11.5dvh), 6rem); line-height: 1.02; }
 .large a[aria-current] { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.14em; }
-.flame { color: var(--color-ember); }
+.menu .flame { color: var(--color-ember); }
 .small { display: grid; gap: 0.1rem; margin-top: 1.6rem; font-size: 1.05rem; }
 .small a { display: inline-block; padding-block: 0.4rem; }
 .reach { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem 2rem; }

@@ -12,7 +12,7 @@ Search engines then see one site and not two copies.
 
 1. Open the zone `jfouiuc.com`.
 2. Delete the three **A** records for `@` (jfouiuc.com itself), `www` and `news`. All three point to `74.48.108.227`.
-3. Add three **Web Redirect** records:
+3. Add three **Web Redirect** records ([help page](https://www.cloudns.net/wiki/article/16/)):
 
    | Host | Type | Redirect to | Save path |
    | --- | --- | --- | --- |
@@ -22,9 +22,10 @@ Search engines then see one site and not two copies.
 
    With "save path", `jfouiuc.com/shows` leads to `jfouiuc.org/shows`. The addresses of the old news site do not exist here, so `news` always
    leads to the first page.
-4. Turn on the free SSL certificate for the redirects, so that `https://jfouiuc.com` works as well.
+4. Activate **Free SSL** for the zone ([help page](https://www.cloudns.net/wiki/article/436/)), so that `https://jfouiuc.com` works as well. It
+   comes with most ClouDNS plans and renews itself.
 
-**Leave everything else as it is**, above all the records for mail: `MX`, `TXT` (SPF, `_dmarc`) and `mail`. `hello@jfouiuc.com` depends on
+**Leave everything else as it is**, above all the records for mail: `MX`, `TXT` (SPF, `_dmarc`, anything with `_domainkey`) and `mail`. `hello@jfouiuc.com` depends on
 them.
 
 The posters print `www.jfouiuc.com`, so this redirect is worth the five minutes.

@@ -109,8 +109,9 @@
   /* Chinese characters are square and need air, not tight letters. */
   :lang(zh) { line-break: strict; text-autospace: normal; }
   body:lang(zh) { line-height: 1.75; }
-  /* A headline breaks at its comma and not inside of a word. */
-  :is(h1, h2, h3):lang(zh) { letter-spacing: 0; word-break: keep-all; overflow-wrap: anywhere; }
+  :is(h1, h2, h3):lang(zh) { letter-spacing: 0; }
+  /* A large headline breaks at its comma and not inside of a word. */
+  :is(h1, h2):lang(zh) { word-break: keep-all; overflow-wrap: anywhere; }
 
   ::selection { background: var(--color-ember); color: #000; }
 
